@@ -1,4 +1,4 @@
-```
+```sql
 CREATE TABLE Student
 (
     id           int          NOT NULL IDENTITY (1, 1),
@@ -10,7 +10,7 @@ CREATE TABLE Student
 
     PRIMARY KEY (id),
 )
-```
+```sql
 
 - id — An unique identifier of the student.
 - name — A name of the student.
@@ -19,7 +19,7 @@ CREATE TABLE Student
 - email — An email address of the student. Must be unique.
 - phone_number — A phone number of the student. Must be unique.
 
-```
+```sql
 CREATE TABLE Teacher
 (
     id           int          NOT NULL IDENTITY (1, 1),
@@ -41,7 +41,7 @@ CREATE TABLE Teacher
 - phone_number d A phone number of the teacher.
 
 
-```
+```sql
 CREATE TABLE Translator
 (
     id           int          NOT NULL IDENTITY (1, 1),
@@ -63,7 +63,7 @@ CREATE TABLE Translator
 - email — An email of the translator.
 - phone_number — A phone number of the translator.
 
-```
+```sql
 CREATE TABLE Webinar
 (
     id            int                          NOT NULL IDENTITY (1, 1),
@@ -90,7 +90,7 @@ CREATE TABLE Webinar
 - translator_id — An unique identifier of the translator who will translate the webinar. If the webinar will be held in Polish, then this field is NULL.
 - teacher_id — An unique identifier of the teacher who will lead the webinar.
 
-```
+```sql
 CREATE TABLE Course
 (
     id            int                          NOT NULL IDENTITY (1, 1),
@@ -114,7 +114,7 @@ CREATE TABLE Course
 - language — A language in which the course will be held.
 - student_limit — A maximum number of students who can attend the course. Must be greater than 0.
 
-```
+```sql
 CREATE TABLE Room
 (
     id       int         NOT NULL IDENTITY (1, 1),
@@ -128,7 +128,7 @@ CREATE TABLE Room
 - number — A number of the room.
 - building — A building in which the room is located.
 
-```
+```sql
 CREATE TABLE Module
 (
     id         int         NOT NULL IDENTITY (1, 1),
@@ -157,7 +157,7 @@ CREATE TABLE Module
 - room_id — An unique identifier of the room in which the module will be held. If the module will be held online, then this field must be NULL.
 - teacher_id — An unique identifier of the teacher who will lead the module.
 
-```
+```sql
 CREATE TABLE Studies
 (
     id            int                          NOT NULL IDENTITY (1, 1),
@@ -181,7 +181,7 @@ CREATE TABLE Studies
 - language — A language in which the studies will be held. The default value is Polish.
 - student_limit — A maximum number of students who can attend the studies. Must be greater than 0.
 
-```
+```sql
 CREATE TABLE Semester
 (
     id           int          NOT NULL IDENTITY (1, 1),
@@ -208,7 +208,7 @@ CREATE TABLE Semester
 - end_date — An end date of the semester. Must be later than start_date.
 - The combination of studies_id and number must be unique.
 
-```
+```sql
 CREATE TABLE Subject
 (
     id          int          NOT NULL IDENTITY (1, 1),
@@ -228,7 +228,7 @@ CREATE TABLE Subject
 - semester_id — An unique identifier of the semester to which the subject belongs.
 - teacher_id — An unique identifier of the teacher who will lead the subject. 
 
-```
+```sql
 CREATE TABLE Internship
 (
     id         int  NOT NULL IDENTITY (1, 1),
