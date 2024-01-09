@@ -10,7 +10,7 @@ CREATE TABLE Student
 
     PRIMARY KEY (id),
 )
-```sql
+```
 
 - id — An unique identifier of the student.
 - name — A name of the student.
