@@ -9,7 +9,7 @@ Documentation of the project made during Fundamentals of Databases 2023/2024 cla
 * The [SQL views](https://github.com/halotukozak/PBD/blob/main/views.sql) which contains the CREATE VIEW statements
 * The [SQL procedures](https://github.com/halotukozak/PBD/blob/main/procedures.sql) which contains the CREATE PROCEDURE statements
 * The [SQL functions](https://github.com/halotukozak/PBD/blob/main/functions.sql) which contains the CREATE FUNCTION statements
-* The [Faker](https://github.com/halotukozak/PBD/tree/main/Faker) which is a project made in [Koltin](https://kotlinlang.org) with [Exposed](https://github.com/JetBrains/Exposed) framework to generate random data.
+* The [Faker](https://github.com/halotukozak/PBD/tree/main/Faker) which is a project made in [Koltin](https://kotlinlang.org) with [Exposed](https://github.com/JetBrains/Exposed) and [Faker](https://github.com/serpro69/kotlin-faker/tree/7c49653e7bb2181c786877dbe4d18d95a742cbd0) frameworks to generate random data.
 
 
 by Bartosz Buczek, Bartłomiej Kozak, Tomasz Kurcoń
