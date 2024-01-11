@@ -1,5 +1,3 @@
-# Triggers
-
 ```sql
 CREATE TRIGGER student_webinar_payment_date
     ON StudentWebinar
