@@ -16,4 +16,4 @@ Documentation of the project made during Fundamentals of Databases 2023/2024 cla
 * The [Faker](https://github.com/halotukozak/PBD/tree/main/Faker) which is a project made in Kotlin to generate random
   data.
 
-by Bartosz Buczek, Bartłomiej Kozak, Tomasz Kurcoń
+by [Bartosz Buczek](https://github.com/Corvette653), [Bartłomiej Kozak](https://github.com/halotukozak), [Tomasz Kurcoń](https://github.com/tomaszkurcon)

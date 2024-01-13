@@ -1,5 +1,7 @@
 # Model tables
 
+![diagram](diagram.png)
+
 ```sql
 CREATE TABLE Student
 (
