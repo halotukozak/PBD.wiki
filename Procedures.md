@@ -1,4 +1,4 @@
-# `AddStudent`
+# `add_student`
 
 ### Purpose
 
@@ -19,7 +19,7 @@ The stored procedure takes five arguments:
 The stored procedure inserts a new row into the `Student` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddStudent
+CREATE PROCEDURE add_student
     @first_name VARCHAR(50),
     @last_name VARCHAR(50),
     @address VARCHAR(200),
@@ -27,12 +27,18 @@ CREATE PROCEDURE AddStudent
     @phone VARCHAR(20)
 AS
 BEGIN
-    INSERT INTO Student (name, surname, address, email, phone_number)
+    INSERT INTO Student (first_name, last_name, address, email, phone_number)
     VALUES (@first_name, @last_name, @address, @email, @phone);
 END;
 ```
 
-# `AddTeacher`
+### Example
+
+```sql
+EXEC add_student 'Jan', 'Kowalski', N'ul Piękna 3, Warszawa', 'jan.kowalski@interia.pl', '123456789'
+```
+
+# `add_teacher`
 
 ### Purpose
 
@@ -53,7 +59,7 @@ The procedure takes five arguments:
 The procedure inserts a new row into the `Teacher` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddTeacher
+CREATE PROCEDURE add_teacher
     @first_name VARCHAR(50),
     @last_name VARCHAR(50),
     @address VARCHAR(200),
@@ -61,12 +67,18 @@ CREATE PROCEDURE AddTeacher
     @phone VARCHAR(20)
 AS
 BEGIN
-    INSERT INTO Teacher (name, surname, address, email, phone_number)
+    INSERT INTO Teacher (first_name, last_name, address, email, phone_number)
     VALUES (@first_name, @last_name, @address, @email, @phone);
 END;
 ```
 
-# `AddTranslator`
+### Example
+
+```sql
+EXEC add_teacher 'Jan', 'Kowalski', N'ul Piękna 3, Warszawa', 'jan.kowalski@interia.pl', '123456789'
+```
+
+# `add_translator`
 
 ### Purpose
 
@@ -88,7 +100,7 @@ The procedure takes six arguments:
 The procedure inserts a new row into the `Translator` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddTranslator
+CREATE PROCEDURE add_translator
     @first_name VARCHAR(50),
     @last_name VARCHAR(50),
     @address VARCHAR(200),
@@ -97,12 +109,18 @@ CREATE PROCEDURE AddTranslator
     @language VARCHAR(50)
 AS
 BEGIN
-    INSERT INTO Translator (name, surname, address, email, phone_number, language)
+    INSERT INTO Translator (first_name, last_name, address, email, phone_number, language)
     VALUES (@first_name, @last_name, @address, @email, @phone, @language);
 END;
 ```
 
-# `UpdateStudent`
+### Example
+
+```sql
+EXEC add_translator 'Jan', 'Kowalski', N'ul Piękna 3, Warszawa', 'jan.kowalski@interia.pl', '123456789', "English"
+```
+
+# `update_student`
 
 ### Purpose
 
@@ -126,7 +144,7 @@ The procedure updates the corresponding columns in the `Student` table for the g
 arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateStudent
+CREATE PROCEDURE update_student
     @student_id INT,
     @first_name VARCHAR(50) = NULL,
     @last_name VARCHAR(50) = NULL,
@@ -138,13 +156,13 @@ BEGIN
     IF @first_name IS NOT NULL
         BEGIN
             UPDATE Student
-            SET name = @first_name
+            SET first_name = @first_name
             WHERE id = @student_id;
         END
     IF @last_name IS NOT NULL
         BEGIN
             UPDATE Student
-            SET surname = @last_name
+            SET last_name = @last_name
             WHERE id = @student_id;
         END
     IF @address IS NOT NULL
@@ -168,7 +186,13 @@ BEGIN
 END;
 ```
 
-# `UpdateTeacher`
+### Example
+
+```sql
+EXEC update_student 1, null, 'null', 'ul Brzydka 3, Warszawa', null, null
+```
+
+# `update_teacher`
 
 ### Purpose
 
@@ -192,7 +216,7 @@ The procedure updates the corresponding columns in the `Teacher` table for the g
 arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateTeacher
+CREATE PROCEDURE update_teacher
     @teacher_id INT,
     @first_name VARCHAR(50) = NULL,
     @last_name VARCHAR(50) = NULL,
@@ -204,13 +228,13 @@ BEGIN
     IF @first_name IS NOT NULL
         BEGIN
             UPDATE Teacher
-            SET name = @first_name
+            SET first_name = @first_name
             WHERE id = @teacher_id;
         END
     IF @last_name IS NOT NULL
         BEGIN
             UPDATE Teacher
-            SET surname = @last_name
+            SET last_name = @last_name
             WHERE id = @teacher_id;
         END
     IF @address IS NOT NULL
@@ -234,7 +258,13 @@ BEGIN
 END;
 ```
 
-# `UpdateTranslator`
+### Example
+
+```sql
+EXEC update_teacher 1, null, 'null', N'ul Piękna 7, Warszawa', null, null
+```
+
+# `update_translator`
 
 ### Purpose
 
@@ -261,7 +291,7 @@ The procedure updates the corresponding columns in the `Translator` table for th
 corresponding arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateTranslator
+CREATE PROCEDURE update_translator
     @translator_id INT,
     @first_name VARCHAR(50) = NULL,
     @last_name VARCHAR(50) = NULL,
@@ -274,13 +304,13 @@ BEGIN
     IF @first_name IS NOT NULL
         BEGIN
             UPDATE Translator
-            SET name = @first_name
+            SET first_name = @first_name
             WHERE id = @translator_id;
         END
     IF @last_name IS NOT NULL
         BEGIN
             UPDATE Translator
-            SET surname = @last_name
+            SET last_name = @last_name
             WHERE id = @translator_id;
         END
     IF @address IS NOT NULL
@@ -310,7 +340,13 @@ BEGIN
 END;
 ```
 
-# `AddWebinar`
+### Example
+
+```sql
+EXEC update_translator 1, null, 'null', N'ul Słoneczna 7, Warszawa', null, null, 'English'
+```
+
+# `add_webinar`
 
 ### Purpose
 
@@ -336,7 +372,7 @@ The procedure inserts a new row into the `Webinar` table with the given input ar
 not provided, they are set to default values.
 
 ```sql
-CREATE PROCEDURE AddWebinar
+CREATE PROCEDURE add_webinar
     @title VARCHAR(50),
     @date DATETIME,
     @teacher_id INT,
@@ -356,7 +392,13 @@ BEGIN
 END;
 ```
 
-# `UpdateWebinar`
+### Example
+
+```sql
+EXEC add_webinar 'Webinar 1', '2021-01-01 12:00:00', 1, 'https://zoom.us/123456789', 100, 'English', 1
+```
+
+# `update_webinar`
 
 ### Purpose
 
@@ -381,7 +423,7 @@ The procedure updates the corresponding columns in the `Webinar` table for the g
 arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateWebinar
+CREATE PROCEDURE update_webinar
     @webinar_id INT,
     @title VARCHAR(50) = NULL,
     @date DATETIME = NULL,
@@ -437,7 +479,7 @@ BEGIN
 END;
 ```
 
-# `AddCourse`
+# `add_course`
 
 ### Purpose
 
@@ -462,7 +504,7 @@ The procedure inserts a new row into the `Course` table with the given input arg
 or `@language` are not provided, they are set to default values.
 
 ```sql
-CREATE PROCEDURE AddCourse
+CREATE PROCEDURE add_course
     @title VARCHAR(50),
     @student_limit INT,
     @price INT,
@@ -481,7 +523,7 @@ BEGIN
 END;
 ```
 
-# `UpdateCourse`
+# `update_course`
 
 ### Purpose
 
@@ -505,7 +547,7 @@ The procedure updates the corresponding columns in the `Course` table for the gi
 arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateCourse
+CREATE PROCEDURE update_course
     @course_id INT,
     @title VARCHAR(50) = NULL,
     @student_limit INT = NULL,
@@ -554,7 +596,40 @@ BEGIN
 END;
 ```
 
-# `UpdateModule`
+# `add_module`
+
+### Purpose
+
+This procedure is used to add a new module to the `Module` table.
+
+### Input Arguments
+
+The procedure takes four arguments:
+
+- `@course_id`— An `INT` type input which represents the ID of the course.
+- `@teacher_id`— An `INT` type input which represents the ID of the teacher.
+- `@type`— A `VARCHAR(15)` type input which represents the type of the module. The possible values are 'online_sync',
+  'online_async', 'in_person', and 'hybrid'.
+- `@room_id`— An `INT` type input which represents the ID of the room. This is an optional argument.
+
+### Functionality
+
+The procedure inserts a new row into the `Module` table with the given input arguments.
+
+```sql
+CREATE PROCEDURE add_module
+    @course_id INT,
+    @teacher_id INT,
+    @type VARCHAR(15),
+    @room_id INT = NULL
+AS
+BEGIN
+    INSERT INTO Module (course_id, teacher_id, type, room_id)
+    VALUES (@course_id, @teacher_id, @type, @room_id);
+END;
+```
+
+# `update_module`
 
 ### Purpose
 
@@ -577,7 +652,7 @@ The procedure updates the corresponding columns in the `Module` table for the gi
 arguments are not `NULL`. If `@type` is 'online_sync' or 'online_async', `room_id` is set to `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateModule
+CREATE PROCEDURE update_module
     @module_id INT,
     @course_id INT = NULL,
     @teacher_id INT = NULL,
@@ -626,7 +701,7 @@ BEGIN
 END;
 ```
 
-# `AddStudy`
+# `add_studies`
 
 ### Purpose
 
@@ -650,7 +725,7 @@ The procedure inserts a new row into the `Studies` table with the given input ar
 it is set to default value 'Polish'.
 
 ```sql
-CREATE PROCEDURE AddStudy
+CREATE PROCEDURE add_studies
     @title VARCHAR(50),
     @student_limit INT,
     @price INT,
@@ -667,7 +742,7 @@ BEGIN
 END;
 ```
 
-# `UpdateStudy`
+# `update_studies`
 
 ### Purpose
 
@@ -691,7 +766,7 @@ The procedure updates the corresponding columns in the `Studies` table for the g
 arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateStudy
+CREATE PROCEDURE update_studies
     @study_id INT,
     @title VARCHAR(50) = NULL,
     @student_limit INT = NULL,
@@ -740,7 +815,7 @@ BEGIN
 END;
 ```
 
-# `AddSemester`
+# `add_semester`
 
 ### Purpose
 
@@ -763,7 +838,7 @@ The procedure inserts a new row into the `Semester` table with the given input a
 it is set to the last semester number of the given study incremented by 1.
 
 ```sql
-CREATE PROCEDURE AddSemester
+CREATE PROCEDURE add_semester
     @study_id INT,
     @start_date DATE,
     @end_date DATE,
@@ -779,7 +854,7 @@ BEGIN
 END;
 ```
 
-# `UpdateSemester`
+# `update_semester`
 
 ### Purpose
 
@@ -802,7 +877,7 @@ The procedure updates the corresponding columns in the `Semester` table for the 
 corresponding arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateSemester
+CREATE PROCEDURE update_semester
     @semester_id INT,
     @study_id INT = NULL,
     @start_date DATE = NULL,
@@ -844,7 +919,7 @@ BEGIN
 END;
 ```
 
-# `AddSubject`
+# `add_subject`
 
 ### Purpose
 
@@ -864,7 +939,7 @@ The procedure takes four arguments:
 The procedure inserts a new row into the `Subject` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddSubject
+CREATE PROCEDURE add_subject
     @name VARCHAR(200),
     @semester_id INT,
     @teacher_id INT,
@@ -876,7 +951,7 @@ BEGIN
 END;
 ```
 
-# `UpdateSubject`
+# `update_subject`
 
 ### Purpose
 
@@ -898,7 +973,7 @@ The procedure updates the corresponding columns in the `Subject` table for the g
 arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateSubject
+CREATE PROCEDURE update_subject
     @subject_id INT,
     @name VARCHAR(200) = NULL,
     @semester_id INT = NULL,
@@ -933,7 +1008,7 @@ BEGIN
 END;
 ```
 
-# `AddMeeting`
+# `add_meeting`
 
 ### Purpose
 
@@ -962,7 +1037,7 @@ The procedure takes ten arguments:
 The procedure inserts a new row into the `Meeting` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddMeeting
+CREATE PROCEDURE add_meeting
     @module_id INT = NULL,
     @subject_id INT = NULL,
     @date DATETIME,
@@ -980,7 +1055,7 @@ BEGIN
 END;
 ```
 
-# `UpdateMeeting`
+# `update_meeting`
 
 ### Purpose
 
@@ -1011,7 +1086,7 @@ The procedure updates the corresponding columns in the `Meeting` table for the g
 arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE UpdateMeeting
+CREATE PROCEDURE update_meeting
     @meeting_id INT,
     @module_id INT = NULL,
     @subject_id INT = NULL,
@@ -1090,7 +1165,7 @@ BEGIN
 END;
 ```
 
-# `AddStudentToMeeting`
+# `enroll_student_for_meeting`
 
 ### Purpose
 
@@ -1109,7 +1184,7 @@ The procedure takes three arguments:
 The procedure inserts a new row into the `StudentMeeting` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddStudentToMeeting
+CREATE PROCEDURE enroll_student_for_meeting
     @student_id INT,
     @meeting_id INT,
     @payment_date DATETIME = NULL
@@ -1120,7 +1195,7 @@ BEGIN
 END;
 ```
 
-# `RemoveStudentFromMeeting`
+# `disenroll_student_from_meeting`
 
 ### Purpose
 
@@ -1139,7 +1214,7 @@ The procedure deletes the row from the `StudentMeeting` table where the `student
 input arguments.
 
 ```sql
-CREATE PROCEDURE RemoveStudentFromMeeting
+CREATE PROCEDURE disenroll_student_from_meeting
     @student_id INT,
     @meeting_id INT
 AS
@@ -1149,7 +1224,7 @@ BEGIN
 END;
 ```
 
-# `PayForMeeting`
+# `register_meeting_payment`
 
 ### Purpose
 
@@ -1169,7 +1244,7 @@ The procedure takes three arguments:
 The procedure updates the `payment_date` in the `StudentMeeting` table for the given `@student_id` and `@meeting_id`.
 
 ```sql
-CREATE PROCEDURE PayForMeeting
+CREATE PROCEDURE register_meeting_payment
     @student_id INT,
     @meeting_id INT,
     @payment_date DATETIME = CURRENT_TIMESTAMP
@@ -1181,7 +1256,7 @@ BEGIN
 END;
 ```
 
-# `AddStudentToCourse`
+# `enroll_student_for_course`
 
 ### Purpose
 
@@ -1203,7 +1278,7 @@ The procedure takes four arguments:
 The procedure inserts a new row into the `StudentCourse` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddStudentToCourse
+CREATE PROCEDURE enroll_student_for_course
     @student_id INT,
     @course_id INT,
     @advance_payment_date DATETIME = NULL,
@@ -1215,7 +1290,7 @@ BEGIN
 END;
 ```
 
-# `RemoveStudentFromCourse`
+# `disenroll_student_from_course`
 
 ### Purpose
 
@@ -1233,7 +1308,7 @@ The procedure takes two arguments:
 The procedure deletes the row from the `StudentCourse` table for the given `@student_id` and `@course_id`.
 
 ```sql
-CREATE PROCEDURE RemoveStudentFromCourse
+CREATE PROCEDURE disenroll_student_from_course
     @student_id INT,
     @course_id INT
 AS
@@ -1243,7 +1318,7 @@ BEGIN
 END;
 ```
 
-# `PayForCourse`
+# `register_course_payment`
 
 ### Purpose
 
@@ -1266,7 +1341,7 @@ The procedure updates the `advance_payment_date` and `full_payment_date` columns
 given `@student_id` and `@course_id`.
 
 ```sql
-CREATE PROCEDURE PayForCourse
+CREATE PROCEDURE register_course_payment
     @student_id INT,
     @course_id INT,
     @advance_payment_date DATETIME = CURRENT_TIMESTAMP,
@@ -1280,7 +1355,7 @@ BEGIN
 END;
 ```
 
-# `AddStudentToStudies`
+# `enroll_student_for_studies`
 
 ### Purpose
 
@@ -1300,7 +1375,7 @@ The procedure takes three arguments:
 The procedure inserts a new row into the `StudentStudies` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddStudentToStudies
+CREATE PROCEDURE enroll_student_for_studies
     @student_id INT,
     @studies_id INT,
     @registration_payment_date DATETIME = NULL
@@ -1311,7 +1386,7 @@ BEGIN
 END;
 ```
 
-# `RemoveStudentFromStudies`
+# `disenroll_student_from_studies`
 
 ### Purpose
 
@@ -1332,7 +1407,7 @@ input arguments. It also deletes all rows from the `StudentSemester` table where
 input and the `semester_id` is in the `Semester` table with the given `studies_id`.
 
 ```sql
-CREATE PROCEDURE RemoveStudentFromStudies
+CREATE PROCEDURE disenroll_student_from_studies
     @student_id INT,
     @studies_id INT
 AS
@@ -1347,7 +1422,7 @@ BEGIN
 END;
 ```
 
-# `PayForStudies`
+# `register_studies_payment`
 
 ### Purpose
 
@@ -1368,7 +1443,7 @@ The procedure updates the `registration_payment_date` in the `StudentStudies` ta
 and `@studies_id`.
 
 ```sql
-CREATE PROCEDURE PayForStudies
+CREATE PROCEDURE register_studies_payment
     @student_id INT,
     @studies_id INT,
     @registration_payment_date DATETIME = CURRENT_TIMESTAMP
@@ -1380,7 +1455,7 @@ BEGIN
 END;
 ```
 
-# `SendGraduationCertificate`
+# `send_graduation_certificate`
 
 ### Purpose
 
@@ -1401,7 +1476,7 @@ The procedure updates the `certificate_post_date` column in the `StudentStudies`
 and `@studies_id`.
 
 ```sql
-CREATE PROCEDURE SendGraduationCertificate
+CREATE PROCEDURE send_graduation_certificate
     @student_id INT,
     @studies_id INT,
     @certificate_post_date DATETIME = CURRENT_TIMESTAMP
@@ -1413,7 +1488,7 @@ BEGIN
 END;
 ```
 
-# `AddStudentToWebinar`
+# `enroll_student_for_webinar`
 
 ### Purpose
 
@@ -1432,7 +1507,7 @@ The procedure takes three arguments:
 The procedure inserts a new row into the `StudentWebinar` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddStudentToWebinar
+CREATE PROCEDURE enroll_student_for_webinar
     @student_id INT,
     @webinar_id INT,
     @payment_date DATETIME = NULL
@@ -1443,7 +1518,7 @@ BEGIN
 END;
 ```
 
-# `RemoveStudentFromWebinar`
+# `disenroll_student_from_webinar`
 
 ### Purpose
 
@@ -1462,7 +1537,7 @@ The procedure deletes the row from the `StudentWebinar` table where the `student
 input arguments.
 
 ```sql
-CREATE PROCEDURE RemoveStudentFromWebinar
+CREATE PROCEDURE disenroll_student_from_webinar
     @student_id INT,
     @webinar_id INT
 AS
@@ -1472,7 +1547,7 @@ BEGIN
 END;
 ```
 
-# `PayForWebinar`
+# `register_webinar_payment`
 
 ### Purpose
 
@@ -1490,7 +1565,7 @@ The procedure takes three arguments:
 The procedure updates the `payment_date` in the `StudentWebinar` table for the given `@student_id` and `@webinar_id`.
 
 ```sql
-CREATE PROCEDURE PayForWebinar
+CREATE PROCEDURE register_webinar_payment
     @student_id INT,
     @webinar_id INT,
     @payment_date DATETIME = CURRENT_TIMESTAMP
@@ -1502,7 +1577,7 @@ BEGIN
 END;
 ```
 
-# `AddStudentToSemester`
+# `enroll_student_for_semester`
 
 ### Purpose
 
@@ -1521,7 +1596,7 @@ The procedure takes three arguments:
 The procedure inserts a new row into the `StudentSemester` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddStudentToSemester
+CREATE PROCEDURE enroll_student_for_semester
     @student_id INT,
     @semester_id INT,
     @payment_date DATETIME = NULL
@@ -1532,7 +1607,7 @@ BEGIN
 END;
 ```
 
-# `RemoveStudentFromSemester`
+# `disenroll_student_from_semester`
 
 ### Purpose
 
@@ -1550,7 +1625,7 @@ The procedure takes two arguments:
 The procedure deletes the row from the `StudentSemester` table for the given `@student_id` and `@semester_id`.
 
 ```sql
-CREATE PROCEDURE RemoveStudentFromSemester
+CREATE PROCEDURE disenroll_student_from_semester
     @student_id INT,
     @semester_id INT
 AS
@@ -1560,7 +1635,7 @@ BEGIN
 END;
 ```
 
-# `PayForSemester`
+# `register_semester_payment`
 
 ### Purpose
 
@@ -1581,7 +1656,7 @@ The procedure updates the `payment_date` column in the `StudentSemester` table f
 and `@semester_id`.
 
 ```sql
-CREATE PROCEDURE PayForSemester
+CREATE PROCEDURE register_semester_payment
     @student_id INT,
     @semester_id INT,
     @payment_date DATETIME = CURRENT_TIMESTAMP
@@ -1593,7 +1668,7 @@ BEGIN
 END;
 ```
 
-# `AddStudentToInternship`
+# `enroll_student_for_internship`
 
 ### Purpose
 
@@ -1611,7 +1686,7 @@ The procedure takes two arguments:
 The procedure inserts a new row into the `InternshipStudent` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddStudentToInternship
+CREATE PROCEDURE enroll_student_for_internship
     @student_id INT,
     @internship_id INT
 AS
@@ -1621,7 +1696,7 @@ BEGIN
 END;
 ```
 
-# `RemoveStudentFromInternship`
+# `disenroll_student_from_internship`
 
 ### Purpose
 
@@ -1640,7 +1715,7 @@ The procedure deletes the row from the `InternshipStudent` table where the `stud
 given input arguments.
 
 ```sql
-CREATE PROCEDURE RemoveStudentFromInternship
+CREATE PROCEDURE disenroll_student_from_internship
     @student_id INT,
     @internship_id INT
 AS
@@ -1650,7 +1725,7 @@ BEGIN
 END;
 ```
 
-# `LogInternshipAttendance`
+# `register_internship_attendance`
 
 ### Purpose
 
@@ -1669,7 +1744,7 @@ The procedure increments the `attended_days` in the `InternshipStudent` table fo
 and `@internship_id`.
 
 ```sql
-CREATE PROCEDURE LogInternshipAttendance
+CREATE PROCEDURE register_internship_attendance
     @student_id INT,
     @internship_id INT
 AS
@@ -1680,7 +1755,7 @@ BEGIN
 END;
 ```
 
-# `SetInternshipExamResult`
+# `register_internship_exam_result`
 
 ### Purpose
 
@@ -1700,7 +1775,7 @@ The procedure updates the `exam_result` column in the `InternshipStudent` table 
 and `@internship_id`.
 
 ```sql
-CREATE PROCEDURE SetInternshipExamResult
+CREATE PROCEDURE register_internship_exam_result
     @student_id INT,
     @internship_id INT,
     @exam_result INT
@@ -1712,7 +1787,7 @@ BEGIN
 END;
 ```
 
-# `LogMeetingAttendance`
+# `register_meeting_attendance`
 
 ### Purpose
 
@@ -1730,7 +1805,7 @@ The procedure takes two arguments:
 The procedure inserts a new row into the `StudentMeetingAttendance` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE LogMeetingAttendance
+CREATE PROCEDURE register_meeting_attendance
     @student_id INT,
     @meeting_id INT
 AS
@@ -1740,7 +1815,7 @@ BEGIN
 END;
 ```
 
-# `AddParameter`
+# `add_parameter`
 
 ### Purpose
 
@@ -1760,7 +1835,7 @@ The procedure takes three arguments:
 The procedure inserts a new row into the `Parameter` table with the given input arguments.
 
 ```sql
-CREATE PROCEDURE AddParameter
+CREATE PROCEDURE add_parameter
     @name NVARCHAR(50),
     @value NVARCHAR(50),
     @date DATE = NULL
@@ -1774,7 +1849,7 @@ BEGIN
 END;
 ```
 
-# `CreateBasket`
+# `create_basket`
 
 ### Purpose
 
@@ -1792,7 +1867,7 @@ The procedure inserts a new row into the `Basket` table with the given `@student
 the `create_date` to the current timestamp.
 
 ```sql
-CREATE PROCEDURE CreateBasket
+CREATE PROCEDURE create_basket
     @student_id INT
 AS
 BEGIN
@@ -1801,7 +1876,7 @@ BEGIN
 END;
 ```
 
-# `AddItemToBasket`
+# `add_item_to_basket`
 
 ### Purpose
 
@@ -1826,7 +1901,7 @@ arguments are not `NULL`, the procedure inserts a new row into the `BasketItem` 
 the course, meeting, study, or webinar.
 
 ```sql
-CREATE PROCEDURE AddItemToBasket
+CREATE PROCEDURE add_item_to_basket
     @student_id INT,
     @course_id INT = NULL,
     @meeting_id INT = NULL,
@@ -1868,7 +1943,7 @@ BEGIN
 END;
 ```
 
-# `RemoveItemFromBasket`
+# `remove_item_from_basket`
 
 ### Purpose
 
@@ -1890,7 +1965,7 @@ The procedure deletes the row from the `BasketItem` table for the given `@basket
 study, or webinar, if the corresponding arguments are not `NULL`.
 
 ```sql
-CREATE PROCEDURE RemoveItemFromBasket
+CREATE PROCEDURE remove_item_from_basket
     @basket_id INT,
     @course_id INT = NULL,
     @meeting_id INT = NULL,
@@ -1923,8 +1998,34 @@ BEGIN
         END
 END;
 ```
+# 'register_failed_payment'
 
-# `ApproveBasketPayment`
+### Purpose
+
+This procedure is used to update the state of a basket in the `Basket` table to 'failed_payment'.
+
+### Input Arguments
+
+The procedure takes one argument:
+
+- `@basket_id`— An `INT` type input which represents the ID of the basket.
+
+### Functionality
+
+The procedure updates the `state` column in the `Basket` table to 'failed_payment' for the given `@basket_id`.
+
+```sql
+CREATE PROCEDURE register_failed_payment
+    @basket_id INT
+AS
+BEGIN
+    UPDATE Basket
+    SET state = 'failed_payment'
+    WHERE id = @basket_id;
+END;
+```
+
+# `register_successful_payment`
 
 ### Purpose
 
@@ -1946,7 +2047,7 @@ corresponding procedure to add the student to the course, meeting, study, or web
 column in the `Basket` table to 'success_payment' for the given `@basket_id`.
 
 ```sql
-CREATE PROCEDURE ApproveBasketPayment
+CREATE PROCEDURE register_successful_payment
     @basket_id INT
 AS
 BEGIN
