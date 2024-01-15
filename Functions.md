@@ -1,4 +1,4 @@
-## `getParameter`
+## `get_parameter_value`
 
 ### Purpose
 
@@ -21,7 +21,7 @@ matches the input argument (`@name`). The 'most recent' is determined by the lat
 the current timestamp (`CURRENT_TIMESTAMP`).
 
 ```sql
-CREATE FUNCTION getParameter(
+CREATE FUNCTION get_parameter_value(
     @name VARCHAR(50)
 )
     RETURNS VARCHAR(50)
@@ -35,7 +35,13 @@ BEGIN
 END;
 ```
 
-# `internshipFinished`
+### Example usage
+
+```sql
+SELECT dbo.get_parameter_value('parameter_name') AS 'parameter_value';
+```
+
+# `is_internship_finished`
 
 ### Purpose
 
@@ -62,7 +68,7 @@ function. If both conditions are met, the function returns `1`, indicating that 
 internship. Otherwise, it returns `0`.
 
 ```sql
-CREATE FUNCTION internshipFinished(
+CREATE FUNCTION is_internship_finished(
     @student_id INT
 )
     RETURNS INT
@@ -72,8 +78,7 @@ BEGIN
     IF EXISTS(SELECT *
               FROM InternshipStudent
               WHERE student_id = @student_id
-                AND attended_days >= CAST(dbo.getParameter('internship_required_attendance') AS INT)
-                AND exam_result >= CAST(dbo.getParameter('internship_exam_required_result') AS INT))
+                AND exam_result >= CAST(dbo.get_parameter('internship_exam_required_result') AS INT))
         SET @result = 1;
     ELSE
         SET @result = 0;
@@ -82,7 +87,13 @@ BEGIN
 END;
 ```
 
-# `presentOnMeeting`
+### Example usage
+
+```sql
+SELECT dbo.is_internship_finished(1) as 'is_finished'
+```
+
+# `was_present_on_meeting`
 
 ### Purpose
 
@@ -106,7 +117,7 @@ such a record exists, the function returns `1`, indicating that the student was 
 returns `0`.
 
 ```sql
-CREATE FUNCTION presentOnMeeting(
+CREATE FUNCTION was_present_on_meeting(
     @student_id INT,
     @meeting_id INT
 )
@@ -126,7 +137,13 @@ BEGIN
 END;
 ```
 
-# `getStudentData`
+### Example usage
+
+```sql
+SELECT dbo.was_present_on_meeting(348, 1) as 'was_present'
+```
+
+# `get_student_info`
 
 ### Purpose
 
@@ -147,7 +164,7 @@ The function returns a table with all the columns from the `Student` table for t
 The function queries the `Student` table and returns all columns for the student with the given `@student_id`.
 
 ```sql
-CREATE FUNCTION getStudentData(
+CREATE FUNCTION get_student_info(
     @student_id INT
 )
     RETURNS TABLE
@@ -157,7 +174,14 @@ CREATE FUNCTION getStudentData(
                WHERE id = @student_id);
 ```
 
-# `getTeacherData`
+### Example usage
+
+```sql
+SELECT *
+FROM dbo.get_student_info(1) as 'student_info'
+```
+
+# `get_teacher_info`
 
 ### Purpose
 
@@ -178,7 +202,7 @@ The function returns a table with all the columns from the `Teacher` table for t
 The function queries the `Teacher` table and returns all columns for the teacher with the given `@teacher_id`.
 
 ```sql
-CREATE FUNCTION getTeacherData(
+CREATE FUNCTION get_teacher_info(
     @teacher_id INT
 )
     RETURNS TABLE
@@ -188,7 +212,14 @@ CREATE FUNCTION getTeacherData(
                WHERE id = @teacher_id);
 ```
 
-# `getTranslatorData`
+### Example usage
+
+```sql
+SELECT *
+FROM dbo.get_teacher_info(1) as 'teacher_info'
+```
+
+# `get_translator_info`
 
 ### Purpose
 
@@ -210,7 +241,7 @@ given `@translator_id`.
 The function queries the `Translator` table and returns all columns for the translator with the given `@translator_id`.
 
 ```sql
-CREATE FUNCTION getTranslatorData(
+CREATE FUNCTION get_translator_info(
     @translator_id INT
 )
     RETURNS TABLE
@@ -220,7 +251,14 @@ CREATE FUNCTION getTranslatorData(
                WHERE id = @translator_id);
 ```
 
-# `getLastSemester`
+### Example usage
+
+```sql
+SELECT *
+FROM dbo.get_translator_info(1) as 'translator_info'
+```
+
+# `get_last_semester`
 
 ### Purpose
 
@@ -243,7 +281,7 @@ The function queries the `Semester` table and returns the highest `number` (i.e.
 program with the given `@study_id`.
 
 ```sql
-CREATE FUNCTION getLastSemester(
+CREATE FUNCTION get_last_semester(
     @study_id INT
 )
     RETURNS INT
@@ -256,7 +294,13 @@ BEGIN
 END;
 ```
 
-# `isOnStudies`
+### Example usage
+
+```sql
+SELECT dbo.get_last_semester(1) as 'last_semester'
+```
+
+# `is_enrolled_on_studies`
 
 ### Purpose
 
@@ -281,7 +325,7 @@ record exists, the function returns `1`, indicating that the student is enrolled
 returns `0`.
 
 ```sql
-CREATE FUNCTION isOnStudies(
+CREATE FUNCTION is_enrolled_on_studies(
     @student_id INT,
     @studies_id INT
 )
@@ -301,7 +345,13 @@ BEGIN
 END;
 ```
 
-# `semesterStudies`
+### Example usage
+
+```sql
+SELECT dbo.is_enrolled_on_studies(1, 1) as 'is_enrolled'
+```
+
+# `get_studies_of_semester`
 
 ### Purpose
 
@@ -322,7 +372,7 @@ The function returns an `INT` type value which is the ID of the study program as
 The function queries the `Semester` table and returns the `studies_id` for the semester with the given `@semester_id`.
 
 ```sql
-CREATE FUNCTION semesterStudies(
+CREATE FUNCTION get_studies_of_semester(
     @semester_id INT
 )
     RETURNS INT
@@ -334,7 +384,13 @@ BEGIN
 END;
 ```
 
-# `getStudentsBasket`
+### Example usage
+
+```sql
+SELECT dbo.get_studies_of_semester(1) as 'studies_id'
+```
+
+# `get_student_basket`
 
 ### Purpose
 
@@ -357,7 +413,7 @@ The function queries the `Basket` table and returns the `id` of the most recentl
 open (`state = 'open'`) basket for the student with the given `@student_id`.
 
 ```sql
-CREATE FUNCTION getStudentsBasket(
+CREATE FUNCTION get_student_basket(
     @student_id INT
 )
     RETURNS INT
@@ -371,7 +427,13 @@ BEGIN
 END;
 ```
 
-# `getBasketItems`
+### Example usage
+
+```sql
+SELECT dbo.get_student_basket(1) as 'basket_id'
+```
+
+# `get_basket_items`
 
 ### Purpose
 
@@ -394,12 +456,18 @@ The function queries the `BasketItem` table and returns all columns for the item
 given `@basket_id`.
 
 ```sql
-CREATE FUNCTION getBasketItems(
+CREATE FUNCTION get_basket_items(
     @basket_id INT
 )
     RETURNS TABLE AS
         RETURN(SELECT *
                FROM BasketItem
                WHERE basket_id = @basket_id);
-GO
+```
+
+### Example usage
+
+```sql
+SELECT *
+FROM dbo.get_basket_items(3)
 ```
