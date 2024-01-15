@@ -189,7 +189,7 @@ END;
 ### Example
 
 ```sql
-EXEC update_student 1, null, 'null', 'ul Brzydka 3, Warszawa', null, null
+EXEC update_student 1, @address = 'ul Brzydka 3, Warszawa'
 ```
 
 # `update_teacher`
@@ -261,7 +261,7 @@ END;
 ### Example
 
 ```sql
-EXEC update_teacher 1, null, 'null', N'ul Piękna 7, Warszawa', null, null
+EXEC update_teacher 1, @address = N'ul Piękna 7, Warszawa'
 ```
 
 # `update_translator`
@@ -343,7 +343,7 @@ END;
 ### Example
 
 ```sql
-EXEC update_translator 1, null, 'null', N'ul Słoneczna 7, Warszawa', null, null, 'English'
+EXEC update_translator 1, @address =  N'ul Słoneczna 7, Warszawa', @language = 'English'
 ```
 
 # `add_webinar`
@@ -395,7 +395,7 @@ END;
 ### Example
 
 ```sql
-EXEC add_webinar 'Webinar 1', '2021-01-01 12:00:00', 1, 'https://zoom.us/123456789', 100, 'English', 1
+EXEC add_webinar 'Webinar 1', '2019-01-01 12:00:00', 1, 'https://www.youtube.com/watch?v=1', 10000
 ```
 
 # `update_webinar`
@@ -479,6 +479,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC update_webinar 1, @url = 'https://www.youtube.com/watch?v=2', @teacher_id = 2
+```
+
 # `add_course`
 
 ### Purpose
@@ -521,6 +527,12 @@ BEGIN
     INSERT INTO Course (title, student_limit, price, advance_price, language, subject)
     VALUES (@title, @student_limit, @price, @advance_price, @language, @subject);
 END;
+```
+
+### Example
+
+```sql
+EXEC add_course 'C#', 10, 50000, 500, 'English', 'Programming'
 ```
 
 # `update_course`
@@ -596,6 +608,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC update_course 1, @title = 'C++', @price = 5000
+```
+
 # `add_module`
 
 ### Purpose
@@ -627,6 +645,12 @@ BEGIN
     INSERT INTO Module (course_id, teacher_id, type, room_id)
     VALUES (@course_id, @teacher_id, @type, @room_id);
 END;
+```
+
+### Example
+
+```sql
+EXEC add_module 12, 23, 'in_person', 17
 ```
 
 # `update_module`
@@ -675,14 +699,14 @@ BEGIN
     IF @type IN ('online_sync', 'online_async')
         BEGIN
             UPDATE Module
-            SET type = @type,
+            SET type    = @type,
                 room_id = NULL
             WHERE id = @module_id;
         END
     IF @type = 'in_person'
         BEGIN
             UPDATE Module
-            SET type = @type,
+            SET type    = @type,
                 room_id = @room_id
             WHERE id = @module_id;
         END
@@ -699,6 +723,12 @@ BEGIN
             WHERE id = @module_id;
         END
 END;
+```
+
+### Example
+
+```sql
+EXEC update_module 1, @type = 'online_sync'
 ```
 
 # `add_studies`
@@ -740,6 +770,12 @@ BEGIN
     INSERT INTO Studies (title, student_limit, price, advance_price, syllabus, language)
     VALUES (@title, @student_limit, @price, @advance_price, @syllabus, @language);
 END;
+```
+
+### Example
+
+```sql
+EXEC add_studies 'Math', 150, 400000, 50000, 'we will be learning algebra'
 ```
 
 # `update_studies`
@@ -815,6 +851,12 @@ BEGIN
 END;
 ```
 
+### Example
+    
+```sql
+EXEC update_studies 1, @syllabus = 'We will be learning geometry'
+```
+
 # `add_semester`
 
 ### Purpose
@@ -852,6 +894,12 @@ BEGIN
     INSERT INTO Semester (studies_id, number, start_date, end_date, schedule)
     VALUES (@study_id, @number, @start_date, @end_date, @schedule);
 END;
+```
+
+### Example
+
+```sql
+EXEC add_semester 1, '2019-01-01', '2019-06-30', 'Mon, Wed, Fri'
 ```
 
 # `update_semester`
@@ -919,6 +967,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC update_semester 17, @end_date =  '2021-01-01', @schedule = 'https://web.usos.agh.edu.pl/kontroler.php?_action=home/plan'
+```
+
 # `add_subject`
 
 ### Purpose
@@ -949,6 +1003,12 @@ BEGIN
     INSERT INTO Subject (name, semester_id, teacher_id, room_id)
     VALUES (@name, @semester_id, @teacher_id, @room_id);
 END;
+```
+
+### Example
+
+```sql
+EXEC add_subject 'Bazy danych', 17, 1
 ```
 
 # `update_subject`
@@ -1008,6 +1068,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC update_subject 17, @name = 'Programowanie obiektowe', @teacher_id = 23
+```
+
 # `add_meeting`
 
 ### Purpose
@@ -1050,9 +1116,17 @@ CREATE PROCEDURE add_meeting
     @standalone_price INT = NULL
 AS
 BEGIN
-    INSERT INTO Meeting (module_id, subject_id, date, student_limit, type, url, substituting_room_id, substituting_teacher_id, translator_id, standalone_price)
-    VALUES (@module_id, @subject_id, @date, @student_limit, @type, @url, @substituting_room_id, @substituting_teacher_id, @translator_id, @standalone_price);
+    INSERT INTO Meeting (module_id, subject_id, date, student_limit, type, url, substituting_room_id,
+                         substituting_teacher_id, translator_id, standalone_price)
+    VALUES (@module_id, @subject_id, @date, @student_limit, @type, @url, @substituting_room_id,
+            @substituting_teacher_id, @translator_id, @standalone_price);
 END;
+```
+
+### Example
+
+```sql
+EXEC add_meeting @module_id = 1, @date = '2021-01-01 12:00:00', @student_limit = 20, @type = 'in_person'
 ```
 
 # `update_meeting`
@@ -1103,7 +1177,7 @@ BEGIN
     IF @module_id IS NOT NULL OR @subject_id IS NOT NULL
         BEGIN
             UPDATE Meeting
-            SET module_id = @module_id,
+            SET module_id  = @module_id,
                 subject_id = @subject_id
             WHERE id = @meeting_id;
         END
@@ -1123,7 +1197,7 @@ BEGIN
         BEGIN
             UPDATE Meeting
             SET type = @type,
-                url = NULL
+                url  = NULL
             WHERE id = @meeting_id;
         END
     IF @type LIKE 'in_person'
@@ -1165,6 +1239,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC update_meeting 1, @substituting_teacher_id = 27, @substituting_room_id = 17
+```
+
 # `enroll_student_for_meeting`
 
 ### Purpose
@@ -1195,6 +1275,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC enroll_student_for_meeting 17, 23, '2021-01-01 12:00:00'
+```
+
 # `disenroll_student_from_meeting`
 
 ### Purpose
@@ -1219,9 +1305,17 @@ CREATE PROCEDURE disenroll_student_from_meeting
     @meeting_id INT
 AS
 BEGIN
-    DELETE FROM StudentMeeting
-    WHERE student_id = @student_id AND meeting_id = @meeting_id;
+    DELETE
+    FROM StudentMeeting
+    WHERE student_id = @student_id
+      AND meeting_id = @meeting_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC disenroll_student_from_meeting 17, 23
 ```
 
 # `register_meeting_payment`
@@ -1252,8 +1346,15 @@ AS
 BEGIN
     UPDATE StudentMeeting
     SET payment_date = @payment_date
-    WHERE student_id = @student_id AND meeting_id = @meeting_id;
+    WHERE student_id = @student_id
+      AND meeting_id = @meeting_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC register_meeting_payment 17, 23, '2021-01-01 12:00:00'
 ```
 
 # `enroll_student_for_course`
@@ -1290,6 +1391,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC enroll_student_for_course 17, 23, @advance_payment_date = '2021-01-01 12:00:00'
+```
+
 # `disenroll_student_from_course`
 
 ### Purpose
@@ -1313,9 +1420,17 @@ CREATE PROCEDURE disenroll_student_from_course
     @course_id INT
 AS
 BEGIN
-    DELETE FROM StudentCourse
-    WHERE student_id = @student_id AND course_id = @course_id;
+    DELETE
+    FROM StudentCourse
+    WHERE student_id = @student_id
+      AND course_id = @course_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC disenroll_student_from_course 17, 23
 ```
 
 # `register_course_payment`
@@ -1349,10 +1464,17 @@ CREATE PROCEDURE register_course_payment
 AS
 BEGIN
     UPDATE StudentCourse
-    SET full_payment_date = @full_payment_date,
+    SET full_payment_date    = @full_payment_date,
         advance_payment_date = @advance_payment_date
-    WHERE student_id = @student_id AND course_id = @course_id;
+    WHERE student_id = @student_id
+      AND course_id = @course_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC register_course_payment 17, 23
 ```
 
 # `enroll_student_for_studies`
@@ -1386,6 +1508,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC enroll_student_for_studies 17, 23, @registration_payment_date = '2021-01-01 12:00:00'
+```
+
 # `disenroll_student_from_studies`
 
 ### Purpose
@@ -1412,14 +1540,22 @@ CREATE PROCEDURE disenroll_student_from_studies
     @studies_id INT
 AS
 BEGIN
-    DELETE FROM StudentStudies
-    WHERE student_id = @student_id AND studies_id = @studies_id;
+    DELETE
+    FROM StudentStudies
+    WHERE student_id = @student_id
+      AND studies_id = @studies_id;
 
     DELETE StudentSemester
     FROM StudentSemester
              INNER JOIN Semester ON StudentSemester.semester_id = Semester.id AND Semester.studies_id = @studies_id
     WHERE student_id = @student_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC disenroll_student_from_studies 17, 23
 ```
 
 # `register_studies_payment`
@@ -1451,8 +1587,15 @@ AS
 BEGIN
     UPDATE StudentStudies
     SET registration_payment_date = @registration_payment_date
-    WHERE student_id = @student_id AND studies_id = @studies_id;
+    WHERE student_id = @student_id
+      AND studies_id = @studies_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC register_studies_payment 17, 23
 ```
 
 # `send_graduation_certificate`
@@ -1484,8 +1627,15 @@ AS
 BEGIN
     UPDATE StudentStudies
     SET certificate_post_date = @certificate_post_date
-    WHERE student_id = @student_id AND studies_id = @studies_id;
+    WHERE student_id = @student_id
+      AND studies_id = @studies_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC send_graduation_certificate 17, 23
 ```
 
 # `enroll_student_for_webinar`
@@ -1518,6 +1668,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC enroll_student_for_webinar 17, 23, @payment_date = '2021-01-01 12:00:00'
+```
+
 # `disenroll_student_from_webinar`
 
 ### Purpose
@@ -1542,9 +1698,17 @@ CREATE PROCEDURE disenroll_student_from_webinar
     @webinar_id INT
 AS
 BEGIN
-    DELETE FROM StudentWebinar
-    WHERE student_id = @student_id AND webinar_id = @webinar_id;
+    DELETE
+    FROM StudentWebinar
+    WHERE student_id = @student_id
+      AND webinar_id = @webinar_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC disenroll_student_from_webinar 17, 23
 ```
 
 # `register_webinar_payment`
@@ -1556,9 +1720,11 @@ This procedure is used to update the payment date for a student's webinar in the
 ### Input Arguments
 
 The procedure takes three arguments:
+
 - `@student_id`: This is an `INT` type input which represents the ID of the student.
 - `@webinar_id`: This is an `INT` type input which represents the ID of the webinar.
-- `@payment_date`: This is a `DATETIME` type input which represents the payment date. If not provided, the current timestamp is used.
+- `@payment_date`: This is a `DATETIME` type input which represents the payment date. If not provided, the current
+  timestamp is used.
 
 ### Functionality
 
@@ -1573,8 +1739,15 @@ AS
 BEGIN
     UPDATE StudentWebinar
     SET payment_date = @payment_date
-    WHERE student_id = @student_id AND webinar_id = @webinar_id;
+    WHERE student_id = @student_id
+      AND webinar_id = @webinar_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC register_webinar_payment 17, 23
 ```
 
 # `enroll_student_for_semester`
@@ -1607,6 +1780,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC enroll_student_for_semester 17, 23, @payment_date = '2021-01-01 12:00:00'
+```
+
 # `disenroll_student_from_semester`
 
 ### Purpose
@@ -1630,9 +1809,17 @@ CREATE PROCEDURE disenroll_student_from_semester
     @semester_id INT
 AS
 BEGIN
-    DELETE FROM StudentSemester
-    WHERE student_id = @student_id AND semester_id = @semester_id;
+    DELETE
+    FROM StudentSemester
+    WHERE student_id = @student_id
+      AND semester_id = @semester_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC disenroll_student_from_semester 17, 23
 ```
 
 # `register_semester_payment`
@@ -1664,36 +1851,15 @@ AS
 BEGIN
     UPDATE StudentSemester
     SET payment_date = @payment_date
-    WHERE student_id = @student_id AND semester_id = @semester_id;
+    WHERE student_id = @student_id
+      AND semester_id = @semester_id;
 END;
 ```
 
-# `enroll_student_for_internship`
-
-### Purpose
-
-This procedure is used to add a new student to an internship in the `InternshipStudent` table.
-
-### Input Arguments
-
-The procedure takes two arguments:
-
-- `@student_id`— An `INT` type input which represents the ID of the student.
-- `@internship_id`— An `INT` type input which represents the ID of the internship.
-
-### Functionality
-
-The procedure inserts a new row into the `InternshipStudent` table with the given input arguments.
+### Example
 
 ```sql
-CREATE PROCEDURE enroll_student_for_internship
-    @student_id INT,
-    @internship_id INT
-AS
-BEGIN
-    INSERT INTO InternshipStudent (student_id, internship_id)
-    VALUES (@student_id, @internship_id);
-END;
+EXEC register_semester_payment 17, 23, @payment_date = '2021-01-01 12:00:00'
 ```
 
 # `disenroll_student_from_internship`
@@ -1720,9 +1886,17 @@ CREATE PROCEDURE disenroll_student_from_internship
     @internship_id INT
 AS
 BEGIN
-    DELETE FROM InternshipStudent
-    WHERE student_id = @student_id AND internship_id = @internship_id;
+    DELETE
+    FROM InternshipStudent
+    WHERE student_id = @student_id
+      AND internship_id = @internship_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC disenroll_student_from_internship 17, 23
 ```
 
 # `register_internship_attendance`
@@ -1751,8 +1925,15 @@ AS
 BEGIN
     UPDATE InternshipStudent
     SET attended_days = attended_days + 1
-    WHERE student_id = @student_id AND internship_id = @internship_id;
+    WHERE student_id = @student_id
+      AND internship_id = @internship_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC register_internship_attendance 17, 23
 ```
 
 # `register_internship_exam_result`
@@ -1783,8 +1964,15 @@ AS
 BEGIN
     UPDATE InternshipStudent
     SET exam_result = @exam_result
-    WHERE student_id = @student_id AND internship_id = @internship_id;
+    WHERE student_id = @student_id
+      AND internship_id = @internship_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC register_internship_exam_result 17, 23, 5
 ```
 
 # `register_meeting_attendance`
@@ -1813,6 +2001,12 @@ BEGIN
     INSERT INTO StudentMeetingAttendance (student_id, meeting_id)
     VALUES (@student_id, @meeting_id);
 END;
+```
+
+### Example
+
+```sql
+EXEC register_meeting_attendance 17, 23
 ```
 
 # `add_parameter`
@@ -1849,6 +2043,13 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC add_parameter @name = 'test', @value = 'oldValue', @date = '2021-01-01'
+EXEC add_parameter @name = 'test', @value = 'newValue'
+```
+
 # `create_basket`
 
 ### Purpose
@@ -1874,6 +2075,12 @@ BEGIN
     INSERT INTO Basket (student_id, state, create_date)
     VALUES (@student_id, 'open', CURRENT_TIMESTAMP);
 END;
+```
+
+### Example
+
+```sql
+EXEC create_basket 17
 ```
 
 # `add_item_to_basket`
@@ -1943,6 +2150,12 @@ BEGIN
 END;
 ```
 
+### Example
+
+```sql
+EXEC add_item_to_basket 17, @course_id = 3
+```
+
 # `remove_item_from_basket`
 
 ### Purpose
@@ -1975,29 +2188,45 @@ AS
 BEGIN
     IF @course_id IS NOT NULL
         BEGIN
-            DELETE FROM BasketItem
-            WHERE basket_id = @basket_id AND course_id = @course_id;
+            DELETE
+            FROM BasketItem
+            WHERE basket_id = @basket_id
+              AND course_id = @course_id;
         END
 
     IF @meeting_id IS NOT NULL
         BEGIN
-            DELETE FROM BasketItem
-            WHERE basket_id = @basket_id AND meeting_id = @meeting_id;
+            DELETE
+            FROM BasketItem
+            WHERE basket_id = @basket_id
+              AND meeting_id = @meeting_id;
         END
 
     IF @studies_id IS NOT NULL
         BEGIN
-            DELETE FROM BasketItem
-            WHERE basket_id = @basket_id AND studies_id = @studies_id;
+            DELETE
+            FROM BasketItem
+            WHERE basket_id = @basket_id
+              AND studies_id = @studies_id;
         END
 
     IF @webinar_id IS NOT NULL
         BEGIN
-            DELETE FROM BasketItem
-            WHERE basket_id = @basket_id AND webinar_id = @webinar_id;
+            DELETE
+            FROM BasketItem
+            WHERE basket_id = @basket_id
+              AND webinar_id = @webinar_id;
         END
 END;
 ```
+
+### Example
+
+```sql
+
+EXEC remove_item_from_basket 17, @course_id = 3
+```
+
 # 'register_failed_payment'
 
 ### Purpose
@@ -2023,6 +2252,12 @@ BEGIN
     SET state = 'failed_payment'
     WHERE id = @basket_id;
 END;
+```
+
+### Example
+
+```sql
+EXEC register_failed_payment 35
 ```
 
 # `register_successful_payment`
@@ -2096,5 +2331,8 @@ BEGIN
 END;
 ```
 
+### Example
 
-
+```sql
+EXEC register_successful_payment 35
+```
