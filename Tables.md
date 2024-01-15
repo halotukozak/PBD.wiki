@@ -16,12 +16,12 @@ CREATE TABLE Student
 )
 ```
 
-- id — An unique identifier of the student.
-- name — A name of the student.
-- surname — A surname of the student.
-- address — A home address of the student.
-- email — An email address of the student. Must be unique.
-- phone_number — A phone number of the student. Must be unique.
+- **id** — An unique identifier of the student.
+- **name** — A name of the student.
+- **surname** — A surname of the student.
+- **address** — A home address of the student.
+- **email** — An email address of the student. Must be unique.
+- **phone_number** — A phone number of the student. Must be unique.
 
 ```sql
 CREATE TABLE Teacher
@@ -37,18 +37,31 @@ CREATE TABLE Teacher
 )
 ```
 
-- id — An unique identifier of the teacher.
-- name — A name of the teacher.
-- surname — A surname of the teacher.
-- address — An address of the teacher.
-- email — An email of the teacher.
-- phone_number d A phone number of the teacher.
+- **id** — An unique identifier of the teacher.
+- **name** — A name of the teacher.
+- **surname** — A surname of the teacher.
+- **address** — An address of the teacher.
+- **email** — An email of the teacher.
+- **phone_number** d A phone number of the teacher.
+
+
+```sql
+CREATE TABLE Language
+(
+    id   int         NOT NULL IDENTITY (1, 1),
+    name varchar(50) NOT NULL UNIQUE,
+    
+    PRIMARY KEY (id),
+)
+```
+
+- **id** — An unique identifier of the language.
+- **name** — The name of the language. Must be unique.
 
 ```sql
 CREATE TABLE Translator
 (
     id           int          NOT NULL IDENTITY (1, 1),
-    language     varchar(50)  NOT NULL,
     name         varchar(50)  NOT NULL,
     surname      varchar(50)  NOT NULL,
     address      varchar(200) NOT NULL,
@@ -59,13 +72,12 @@ CREATE TABLE Translator
 )
 ```
 
-- id — An unique identifier of the translator.
-- language — A second language of the translator.
-- name — A name of the translator.
-- surname — A surname of the translator.
-- address — An address of the translator.
-- email — An email of the translator.
-- phone_number — A phone number of the translator.
+- **id** — An unique identifier of the translator.
+- **name** — A name of the translator.
+- **surname** — A surname of the translator.
+- **address** — An address of the translator.
+- **email** — An email of the translator.
+- **phone_number** — A phone number of the translator.
 
 ```sql
 CREATE TABLE Webinar
@@ -88,14 +100,14 @@ CREATE TABLE Webinar
 
 ```
 
-- id — An unique identifier of the webinar.
-- price — A price (in Polish grosz) of the webinar. If the price is 0, then the webinar is free.
-- date — A date of the webinar.
-- url — An url to the webinar on the platform.
-- language — A language in which the webinar will be held.
-- translator_id — An unique identifier of the translator who will translate the webinar. If the webinar will be held in
+- **id** — An unique identifier of the webinar.
+- **price** — A price (in Polish grosz) of the webinar. If the price is 0, then the webinar is free.
+- **date** — A date of the webinar.
+- **url** — An url to the webinar on the platform.
+- **language** — A language in which the webinar will be held.
+- **translator_id** — An unique identifier of the translator who will translate the webinar. If the webinar will be held in
   Polish, then this field is empty.
-- teacher_id — An unique identifier of the teacher who will lead the webinar.
+- **teacher_id** — An unique identifier of the teacher who will lead the webinar.
 
 ```sql
 CREATE TABLE Course
@@ -115,12 +127,12 @@ CREATE TABLE Course
 )
 ```
 
-- id — An unique identifier of the course.
-- price — A price (in Polish grosz) of the course. Must be greater than 0.
-- advance_price — An advance price (in Polish grosz) of the course. Must be greater or equal to 0.
-- subject — A subject of the course.
-- language — A language in which the course will be held.
-- student_limit — A maximum number of students who can attend the course. Must be greater than 0.
+- **id** — An unique identifier of the course.
+- **price** — A price (in Polish grosz) of the course. Must be greater than 0.
+- **advance_price** — An advance price (in Polish grosz) of the course. Must be greater or equal to 0.
+- **subject** — A subject of the course.
+- **language** — A language in which the course will be held.
+- **student_limit** — A maximum number of students who can attend the course. Must be greater than 0.
 
 ```sql
 CREATE TABLE Room
@@ -532,6 +544,22 @@ The table for many-to-many relationship between `Student` and `Meeting`.
 - **student_id** — An unique identifier of the student who attended the meeting.
 - **meeting_id** — An unique identifier of the meeting which the student attended.
 - The combination of **student_id** and **meeting_id** must be unique.
+
+```sql
+CREATE TABLE TranslatorLanguage
+(
+    translator_id int NOT NULL,
+    language_id   int NOT NULL,
+
+    PRIMARY KEY (translator_id, language_id),
+
+    FOREIGN KEY (translator_id) REFERENCES Translator (id) ON DELETE CASCADE,
+    FOREIGN KEY (language_id) REFERENCES Language (id) ON DELETE CASCADE,
+)
+```
+
+- **translator_id** — An unique identifier of the translator who can speak the language.
+- **language_id** — An unique identifier of the language.
 
 ```sql
 CREATE TABLE BasketItem
