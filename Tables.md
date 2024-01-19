@@ -6,8 +6,8 @@
 CREATE TABLE Student
 (
     id           int          NOT NULL IDENTITY (1, 1),
-    name         varchar(50)  NOT NULL,
-    surname      varchar(50)  NOT NULL,
+    first_name         varchar(50)  NOT NULL,
+    last_name      varchar(50)  NOT NULL,
     address      varchar(200) NOT NULL,
     email        varchar(50)  NOT NULL UNIQUE,
     phone_number varchar(20)  NOT NULL UNIQUE,
@@ -17,8 +17,8 @@ CREATE TABLE Student
 ```
 
 - **id** — An unique identifier of the student.
-- **name** — A name of the student.
-- **surname** — A surname of the student.
+- **first_name** — A name of the student.
+- **last_name** — A surname of the student.
 - **address** — A home address of the student.
 - **email** — An email address of the student. Must be unique.
 - **phone_number** — A phone number of the student. Must be unique.
@@ -27,8 +27,8 @@ CREATE TABLE Student
 CREATE TABLE Teacher
 (
     id           int          NOT NULL IDENTITY (1, 1),
-    name         varchar(50)  NOT NULL,
-    surname      varchar(50)  NOT NULL,
+    first_name         varchar(50)  NOT NULL,
+    last_name      varchar(50)  NOT NULL,
     address      varchar(200) NOT NULL,
     email        varchar(50)  NOT NULL UNIQUE,
     phone_number varchar(20)  NOT NULL UNIQUE,
@@ -38,8 +38,8 @@ CREATE TABLE Teacher
 ```
 
 - **id** — An unique identifier of the teacher.
-- **name** — A name of the teacher.
-- **surname** — A surname of the teacher.
+- **first_name** — A name of the teacher.
+- **last_name** — A surname of the teacher.
 - **address** — An address of the teacher.
 - **email** — An email of the teacher.
 - **phone_number** d A phone number of the teacher.
@@ -62,8 +62,8 @@ CREATE TABLE Language
 CREATE TABLE Translator
 (
     id           int          NOT NULL IDENTITY (1, 1),
-    name         varchar(50)  NOT NULL,
-    surname      varchar(50)  NOT NULL,
+    first_name         varchar(50)  NOT NULL,
+    last_name      varchar(50)  NOT NULL,
     address      varchar(200) NOT NULL,
     email        varchar(50)  NOT NULL UNIQUE,
     phone_number varchar(20)  NOT NULL UNIQUE,
@@ -73,8 +73,8 @@ CREATE TABLE Translator
 ```
 
 - **id** — An unique identifier of the translator.
-- **name** — A name of the translator.
-- **surname** — A surname of the translator.
+- **first_name** — A name of the translator.
+- **last_name** — A surname of the translator.
 - **address** — An address of the translator.
 - **email** — An email of the translator.
 - **phone_number** — A phone number of the translator.
@@ -84,7 +84,7 @@ CREATE TABLE Webinar
 (
     id            int                          NOT NULL IDENTITY (1, 1),
     price         int         DEFAULT 0        NOT NULL,
-    date          date                         NOT NULL,
+    datetime      datetime                     NOT NULL,
     url           varchar(200)                 NOT NULL UNIQUE,
     language      varchar(50) DEFAULT 'Polish' NOT NULL,
     translator_id int,
@@ -102,7 +102,7 @@ CREATE TABLE Webinar
 
 - **id** — An unique identifier of the webinar.
 - **price** — A price (in Polish grosz) of the webinar. If the price is 0, then the webinar is free.
-- **date** — A date of the webinar.
+- **datetime** — A date of the webinar.
 - **url** — An url to the webinar on the platform.
 - **language** — A language in which the webinar will be held.
 - **translator_id** — An unique identifier of the translator who will translate the webinar. If the webinar will be held in
@@ -277,7 +277,7 @@ CREATE TABLE Meeting
     module_id               int,
     subject_id              int,
     url                     varchar(200),
-    date                    date        NOT NULL,
+    datetime                datetime    NOT NULL,
     type                    varchar(10) NOT NULL,
     standalone_price        int,
     translator_id           int,
@@ -480,12 +480,12 @@ The table for many-to-many relationship between `Student` and `Studies`.
 - The combination of **student_id** and **studies_id** must be unique.
 
 ```sql
-CREATE TABLE InternshipStudent
+CREATE TABLE StudentInternship
 (
     student_id    int           NOT NULL,
     internship_id int           NOT NULL,
     attended_days int DEFAULT 0 NOT NULL,
-    exam_result   int           NOT NULL,
+    exam_result   int,           
 
     PRIMARY KEY (student_id, internship_id),
 
