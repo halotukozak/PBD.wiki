@@ -734,18 +734,18 @@ EXEC update_module 1, @type = 'online_sync'
 
 ### Purpose
 
-This procedure is used to add a new study to the `Studies` table.
+This procedure is used to add a new studies to the `Studies` table.
 
 ### Input Arguments
 
 The procedure takes six arguments:
 
-- `@title`— A `VARCHAR(50)` type input which represents the title of the study.
-- `@student_limit`— An `INT` type input which represents the student limit of the study.
-- `@registration_price`— An `INT` type input which represents the registration price of the study. This is an optional
+- `@title`— A `VARCHAR(50)` type input which represents the title of the studies.
+- `@student_limit`— An `INT` type input which represents the student limit of the studies.
+- `@registration_price`— An `INT` type input which represents the registration price of the studies. This is an optional
   argument.
-- `@syllabus`— A `VARCHAR(5000)` type input which represents the syllabus of the study. This is an optional argument.
-- `@language`— A `VARCHAR(50)` type input which represents the language of the study. This is an optional argument. If
+- `@syllabus`— A `VARCHAR(5000)` type input which represents the syllabus of the studies. This is an optional argument.
+- `@language`— A `VARCHAR(50)` type input which represents the language of the studies. This is an optional argument. If
   not provided, the language is set to 'Polish'.
 
 ### Functionality
@@ -780,23 +780,23 @@ EXEC add_studies 'Math', 150, 400000, 'we will be learning algebra'
 
 ### Purpose
 
-This procedure is used to update a study's data in the `Studies` table.
+This procedure is used to update a studies' data in the `Studies` table.
 
 ### Input Arguments
 
 The procedure takes seven arguments:
 
-- `@study_id`— An `INT` type input which represents the ID of the study.
-- `@title`— A `VARCHAR(50)` type input which represents the title of the study. This is an optional argument.
-- `@student_limit`— An `INT` type input which represents the student limit of the study. This is an optional argument.
-- `@registration_price`— An `INT` type input which represents the registration price of the study. This is an optional
+- `@studies_id`— An `INT` type input which represents the ID of the studies.
+- `@title`— A `VARCHAR(50)` type input which represents the title of the studies. This is an optional argument.
+- `@student_limit`— An `INT` type input which represents the student limit of the studies. This is an optional argument.
+- `@registration_price`— An `INT` type input which represents the registration price of the studies. This is an optional
   argument.
-- `@syllabus`— A `VARCHAR(5000)` type input which represents the syllabus of the study. This is an optional argument.
-- `@language`— A `VARCHAR(50)` type input which represents the language of the study. This is an optional argument.
+- `@syllabus`— A `VARCHAR(5000)` type input which represents the syllabus of the studies. This is an optional argument.
+- `@language`— A `VARCHAR(50)` type input which represents the language of the studies. This is an optional argument.
 
 ### Functionality
 
-The procedure updates the corresponding columns in the `Studies` table for the given `@study_id`, if the corresponding
+The procedure updates the corresponding columns in the `Studies` table for the given `@studies_id`, if the corresponding
 arguments are not `NULL`.
 
 ```sql
@@ -859,19 +859,19 @@ This procedure is used to add a new semester to the `Semester` table.
 
 The procedure takes five arguments:
 
-- `@study_id`— An `INT` type input which represents the ID of the study.
+- `@studies_id`— An `INT` type input which represents the ID of the studies.
 - `@start_date`— A `DATE` type input which represents the start date of the semester.
 - `@end_date`— A `DATE` type input which represents the end date of the semester.
 - `@price`— An `INT` type input which represents the price of the semester.
 - `@schedule_url`— A `VARCHAR(200)` type input which represents the schedule URL of the semester. This is an optional
   argument.
 - `@number`— An `INT` type input which represents the number of the semester. This is an optional argument. If not
-  provided, the number is set to the last semester number of the given study incremented by 1.
+  provided, the number is set to the last semester number of the given studies incremented by 1.
 
 ### Functionality
 
 The procedure inserts a new row into the `Semester` table with the given input arguments. If `@number` is not provided,
-it is set to the last semester number of the given study incremented by 1.
+it is set to the last semester number of the given studies incremented by 1.
 
 ```sql
 CREATE PROCEDURE add_semester
@@ -908,7 +908,7 @@ This procedure is used to update a semester's data in the `Semester` table.
 The procedure takes six arguments:
 
 - `@semester_id`— An `INT` type input which represents the ID of the semester.
-- `@study_id`— An `INT` type input which represents the ID of the study. This is an optional argument.
+- `@studies_id`— An `INT` type input which represents the ID of the studies. This is an optional argument.
 - `@start_date`— A `DATE` type input which represents the start date of the semester. This is an optional argument.
 - `@end_date`— A `DATE` type input which represents the end date of the semester. This is an optional argument.
 - `@price`— An `INT` type input which represents the price of the semester. This is an optional argument.
@@ -1489,14 +1489,14 @@ EXEC register_course_payment 17, 23
 
 ### Purpose
 
-This procedure is used to add a new student to a study in the `StudentStudies` table.
+This procedure is used to add a new student to a studies in the `StudentStudies` table.
 
 ### Input Arguments
 
 The procedure takes three arguments:
 
 - `@student_id`— An `INT` type input which represents the ID of the student.
-- `@studies_id`— An `INT` type input which represents the ID of the study.
+- `@studies_id`— An `INT` type input which represents the ID of the studies.
 - `@registration_payment_date`— A `DATETIME` type input which represents the registration payment date. This is an
   optional argument.
 
@@ -1526,15 +1526,15 @@ EXEC enroll_student_for_studies 17, 23, @registration_payment_date = '2021-01-01
 
 ### Purpose
 
-This procedure is used to remove a student from a study in the `StudentStudies` table and from all semesters of that
-study in the `StudentSemester` table.
+This procedure is used to remove a student from a studies in the `StudentStudies` table and from all semesters of that
+studies in the `StudentSemester` table.
 
 ### Input Arguments
 
 The procedure takes two arguments:
 
 - `@student_id`— An `INT` type input which represents the ID of the student.
-- `@studies_id`— An `INT` type input which represents the ID of the study.
+- `@studies_id`— An `INT` type input which represents the ID of the studies.
 
 ### Functionality
 
@@ -1570,14 +1570,14 @@ EXEC disenroll_student_from_studies 17, 23
 
 ### Purpose
 
-This procedure is used to update the registration payment date for a student's study in the `StudentStudies` table.
+This procedure is used to update the registration payment date for a student's studies in the `StudentStudies` table.
 
 ### Input Arguments
 
 The procedure takes three arguments:
 
 - `@student_id`— An `INT` type input which represents the ID of the student.
-- `@studies_id`— An `INT` type input which represents the ID of the study.
+- `@studies_id`— An `INT` type input which represents the ID of the studies.
 - `@registration_payment_date`— A `DATETIME` type input which represents the registration payment date. If not provided,
   the current timestamp is used.
 
@@ -1619,7 +1619,7 @@ This procedure is used to update the certificate post date for a student in the 
 The procedure takes three arguments:
 
 - `@student_id`— An `INT` type input which represents the ID of the student.
-- `@studies_id`— An `INT` type input which represents the ID of the study.
+- `@studies_id`— An `INT` type input which represents the ID of the studies.
 - `@certificate_post_date`— A `DATETIME` type input which represents the date of the certificate post. This is an
   optional argument and defaults to the current timestamp.
 
@@ -2130,7 +2130,7 @@ EXEC create_basket 17
 
 ### Purpose
 
-This procedure is used to add an item (a course, meeting, study, or webinar) to a student's basket in the `BasketItem`
+This procedure is used to add an item (a course, meeting, studies, or webinar) to a student's basket in the `BasketItem`
 table. If the student doesn't have a basket yet, one will be created.
 
 ### Input Arguments
@@ -2140,7 +2140,7 @@ The procedure takes five arguments:
 - `@student_id`— An `INT` type input which represents the ID of the student.
 - `@course_id`— An `INT` type input which represents the ID of the course. This is an optional argument.
 - `@meeting_id`— An `INT` type input which represents the ID of the meeting. This is an optional argument.
-- `@studies_id`— An `INT` type input which represents the ID of the study. This is an optional argument.
+- `@studies_id`— An `INT` type input which represents the ID of the studies. This is an optional argument.
 - `@webinar_id`— An `INT` type input which represents the ID of the webinar. This is an optional argument.
 
 ### Functionality
@@ -2148,7 +2148,7 @@ The procedure takes five arguments:
 The procedure first checks if the student already has a basket by calling the `dbo.get_student_basket` function. If the
 student doesn't have a basket, the `CreateBasket` procedure is executed to create one. Then, depending on which
 arguments are not `NULL`, the procedure inserts a new row into the `BasketItem` table with the `basket_id` and the ID of
-the course, meeting, study, or webinar.
+the course, meeting, studies, or webinar.
 
 ```sql
 CREATE PROCEDURE add_item_to_basket
@@ -2212,13 +2212,13 @@ The procedure takes five arguments:
 - `@basket_id`— An `INT` type input which represents the ID of the basket.
 - `@course_id`— An `INT` type input which represents the ID of the course. This is an optional argument.
 - `@meeting_id`— An `INT` type input which represents the ID of the meeting. This is an optional argument.
-- `@studies_id`— An `INT` type input which represents the ID of the study. This is an optional argument.
+- `@studies_id`— An `INT` type input which represents the ID of the studies. This is an optional argument.
 - `@webinar_id`— An `INT` type input which represents the ID of the webinar. This is an optional argument.
 
 ### Functionality
 
 The procedure deletes the row from the `BasketItem` table for the given `@basket_id` and the ID of the course, meeting,
-study, or webinar, if the corresponding arguments are not `NULL`.
+studies, or webinar, if the corresponding arguments are not `NULL`.
 
 ```sql
 CREATE PROCEDURE remove_item_from_basket
@@ -2308,7 +2308,7 @@ EXEC register_failed_payment 35
 ### Purpose
 
 This procedure is used to approve the payment for a basket in the `Basket` table. It also adds the student to the
-course, meeting, study, or webinar in the `BasketItem` table.
+course, meeting, studies, or webinar in the `BasketItem` table.
 
 ### Input Arguments
 
@@ -2321,7 +2321,7 @@ The procedure takes one argument:
 The procedure first gets the `student_id` from the `Basket` table for the given `@basket_id`. Then, it opens a cursor
 for the `BasketItem` table where the `basket_id` matches the given input. For each row in the cursor, it checks if
 the `course_id`, `meeting_id`, `studies_id`, and `webinar_id` are not `NULL`, and if they are not, it executes the
-corresponding procedure to add the student to the course, meeting, study, or webinar. Finally, it updates the `state`
+corresponding procedure to add the student to the course, meeting, studies, or webinar. Finally, it updates the `state`
 column in the `Basket` table to 'success_payment' for the given `@basket_id`.
 
 ```sql

@@ -109,3 +109,101 @@ WHERE Meeting.datetime < CURRENT_TIMESTAMP
 ORDER BY Meeting.id;
 ```
 This view provides an attendance report for each past meeting. For each meeting, it provides the ID of the meeting, the number of students enrolled in the meeting, and the number of students who were present at the meeting. The meetings are listed in order of their IDs.
+
+## `student_bilocation_list`
+
+```sql
+CREATE VIEW student_bilocation_list AS
+SELECT TOP 100 PERCENT id, first_name, last_name
+FROM Student
+WHERE dbo.student_overlapping_meetings(id) = 1
+ORDER BY id;
+GO
+```
+This view lists the students who have overlapping meetings. For each student, it provides the ID, first name, and last name. The students are listed in order of their IDs.
+
+## `teacher_bilocation_list`
+
+```sql
+CREATE VIEW teacher_bilocation_list AS
+SELECT TOP 100 PERCENT id, first_name, last_name
+FROM Teacher
+WHERE dbo.teacher_overlapping_meetings(id) = 1
+ORDER BY id;
+GO
+```
+This view lists the teachers who have overlapping meetings. For each teacher, it provides the ID, first name, and last name. The teachers are listed in order of their IDs.
+
+## `translator_bilocation_list`
+
+```sql
+CREATE VIEW translator_bilocation_list AS
+SELECT TOP 100 PERCENT id, first_name, last_name
+FROM Translator
+WHERE dbo.translator_overlapping_meetings(id) = 1
+ORDER BY id;
+GO
+```
+This view lists the translators who have overlapping meetings. For each translator, it provides the ID, first name, and last name. The translators are listed in order of their IDs.
+
+## `master_list`
+
+```sql
+CREATE VIEW master_list AS
+SELECT Student.id, Student.first_name, Student.last_name, Studies.id, Studies.title
+FROM Student
+         INNER JOIN StudentStudies ON StudentStudies.student_id = Student.id AND
+                                      StudentStudies.certificate_post_date IS NOT NULL
+         INNER JOIN Studies ON Studies.id = StudentStudies.studies_id;
+GO
+```
+This view lists the students who have completed their studies. For each student, it provides the ID, first name, and last name of the student, and the ID and title of the studies they have completed.
+
+## `graduates_without_diploma`
+
+```sql
+CREATE VIEW graduates_without_diploma AS
+SELECT id, first_name, last_name
+FROM Student
+         INNER JOIN StudentStudies ON Student.id = StudentStudies.student_id AND
+                                      StudentStudies.credit_date IS NOT NULL AND
+                                      StudentStudies.certificate_post_date IS NULL
+
+UNION
+
+SELECT id, first_name, last_name
+FROM Student
+         INNER JOIN StudentCourse ON Student.id = StudentCourse.student_id AND
+                                     StudentCourse.credit_date IS NOT NULL AND
+                                     StudentCourse.certificate_post_date IS NULL;
+GO
+```
+This view lists the students who have completed their studies or courses but have not yet received their certificates. For each student, it provides the ID, first name, and last name.
+
+## `room_bilocation_list`
+
+```sql
+CREATE VIEW room_bilocation_list AS
+SELECT TOP 100 PERCENT id, building, number
+FROM Room
+WHERE dbo.room_overlapping_meetings(id) = 1;
+GO
+```
+This view lists the rooms that have overlapping meetings. For each room, it provides the ID, building, and number.
+
+## `pending_payments`
+
+```sql
+CREATE VIEW pending_payments
+AS
+SELECT Basket.id,
+       CAST(SUM(dbo.basket_item_price(BasketItem.course_id, BasketItem.meeting_id,
+                                 BasketItem.studies_id,
+                                 BasketItem.webinar_id)) / 100.0 AS DECIMAL(10, 2)) AS price
+FROM Basket
+         INNER JOIN BasketItem ON BasketItem.basket_id = Basket.id
+WHERE state = 'pending'
+GROUP BY Basket.id;
+GO
+```
+This view lists the baskets that have pending payments. For each basket, it provides the ID and the total price of the items in the basket, calculated using the basket_item_price function.
