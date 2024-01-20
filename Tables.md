@@ -152,23 +152,24 @@ CREATE TABLE Room
 ```sql
 CREATE TABLE Module
 (
-    id         int         NOT NULL IDENTITY (1, 1),
-    course_id  int         NOT NULL,
-    type       varchar(15) NOT NULL,
-    room_id    int,
-    teacher_id int         NOT NULL,
+  id         int         NOT NULL IDENTITY (1, 1),
+  course_id  int         NOT NULL,
+  type       varchar(15) NOT NULL,
+  room_id    int,
+  teacher_id int         NOT NULL,
+  start_date date        NOT NULL,
 
-    PRIMARY KEY (id),
+  PRIMARY KEY (id),
 
-    FOREIGN KEY (course_id) REFERENCES Course (id) ON DELETE CASCADE,
-    FOREIGN KEY (room_id) REFERENCES Room (id) ON DELETE NO ACTION,
-    FOREIGN KEY (teacher_id) REFERENCES Teacher (id) ON DELETE NO ACTION,
+  FOREIGN KEY (course_id) REFERENCES Course (id) ON DELETE CASCADE,
+  FOREIGN KEY (room_id) REFERENCES Room (id) ON DELETE NO ACTION,
+  FOREIGN KEY (teacher_id) REFERENCES Teacher (id) ON DELETE NO ACTION,
 
-    CONSTRAINT type_and_room CHECK (
+  CONSTRAINT type_and_room CHECK (
         type = 'hybrid' OR
         type = 'in_person' AND room_id IS NOT NULL OR
         type IN ('online_sync', 'online_async') AND room_id IS NULL
-        ),
+    ),
 )
 ```
 
@@ -179,22 +180,22 @@ CREATE TABLE Module
 - **room_id** — An unique identifier of the room in which the module will be held. If the module will be held online,
   then this field must be empty.
 - **teacher_id** — An unique identifier of the teacher who will lead the module.
+- **start_date** — A start date of the module.
 
 ```sql
 CREATE TABLE Studies
 (
-    id            int                          NOT NULL IDENTITY (1, 1),
-    syllabus      varchar(5000),
-    price         int                          NOT NULL,
-    advance_price int                          NOT NULL,
-    language      varchar(50) DEFAULT 'Polish' NOT NULL,
-    student_limit int                          NOT NULL,
+  id                 int                          NOT NULL IDENTITY (1, 1),
+  title              varchar(100)                 NOT NULL,
+  syllabus           varchar(5000),
+  registration_price int                          NOT NULL, --in Polish grosz
+  language           varchar(50) DEFAULT 'Polish' NOT NULL,
+  student_limit      int                          NOT NULL,
 
-    PRIMARY KEY (id),
+  PRIMARY KEY (id),
 
-    CONSTRAINT positive_studies_price CHECK (price > 0),
-    CONSTRAINT not_negative_advance_studies_price CHECK (advance_price >= 0),
-    CONSTRAINT positive_studies_student_limit CHECK (student_limit > 0),
+  CONSTRAINT non_negative_studies_registration_price CHECK (registration_price >= 0),
+  CONSTRAINT positive_studies_student_limit CHECK (student_limit > 0),
 )
 ```
 
@@ -208,25 +209,28 @@ CREATE TABLE Studies
 ```sql
 CREATE TABLE Semester
 (
-    id           int          NOT NULL IDENTITY (1, 1),
-    number       int          NOT NULL,
-    studies_id   int          NOT NULL,
-    schedule_url varchar(200) NOT NULL,
-    start_date   date         NOT NULL,
-    end_date     date         NOT NULL,
+  id           int          NOT NULL IDENTITY (1, 1),
+  number       int          NOT NULL,
+  studies_id   int          NOT NULL,
+  price        int          NOT NULL, --in Polish grosz
+  schedule_url varchar(200) NOT NULL,
+  start_date   date         NOT NULL,
+  end_date     date         NOT NULL,
 
-    PRIMARY KEY (id),
+  PRIMARY KEY (id),
 
-    FOREIGN KEY (studies_id) REFERENCES Studies (id) ON DELETE NO ACTION,
-    CONSTRAINT number_between_1_and_12 CHECK (number > 0 AND number <= 12),
-    CONSTRAINT start_date_lower_end_date CHECK (start_date < end_date),
-    UNIQUE (studies_id, number),
+  FOREIGN KEY (studies_id) REFERENCES Studies (id) ON DELETE NO ACTION,
+  CONSTRAINT number_between_1_and_12 CHECK (number > 0 AND number <= 12),
+  CONSTRAINT start_date_lower_end_date CHECK (start_date < end_date),
+  CONSTRAINT non_negative_semester_price CHECK (price >= 0),
+  UNIQUE (studies_id, number),
 )
 ```
 
 - **id** — An unique identifier of the semester.
 - **number** — A number of the semester. Must be greater than 0 and less or equal to 12.
 - **studies_id** — An unique identifier of the studies to which the semester belongs.
+- **price** — A price (in Polish grosz) of the semester. Must be greater than 0.
 - **schedule_url** — An url to the schedule of the semester.
 - **start_date** — A start date of the semester.
 - **end_date** — An end date of the semester. Must be later than **start_date**.
@@ -270,19 +274,20 @@ CREATE TABLE Internship
 - **date** — A date of the internship.
 
 ```sql
-
 CREATE TABLE Meeting
 (
-    id                      int         NOT NULL IDENTITY (1, 1),
+    id                      int            NOT NULL IDENTITY (1, 1),
     module_id               int,
     subject_id              int,
     url                     varchar(200),
-    datetime                datetime    NOT NULL,
-    type                    varchar(10) NOT NULL,
-    standalone_price        int,
+    datetime                datetime       NOT NULL,
+    length                  int DEFAULT 90 NOT NULL, --in minutes
+    type                    varchar(10)    NOT NULL,
+    standalone_price        int,                     --in Polish grosz
     translator_id           int,
-    substituting_teacher_id int,
-    student_limit           int         NOT NULL,
+    substituting_teacher_id int DEFAULT NULL,
+    substituting_room_id    int DEFAULT NULL,
+    student_limit           int            NOT NULL,
 
     PRIMARY KEY (id),
 
@@ -290,15 +295,17 @@ CREATE TABLE Meeting
     FOREIGN KEY (subject_id) REFERENCES Subject (id) ON DELETE NO ACTION,
     FOREIGN KEY (translator_id) REFERENCES Translator (id) ON DELETE SET NULL,
     FOREIGN KEY (substituting_teacher_id) REFERENCES Teacher (id) ON DELETE NO ACTION,
+    FOREIGN KEY (substituting_room_id) REFERENCES Room (id) ON DELETE NO ACTION,
 
     CONSTRAINT polymorphic CHECK (
-        module_id IS NOT NULL AND subject_id IS NULL OR
-        module_id IS NULL AND subject_id IS NOT NULL
+                module_id IS NOT NULL AND subject_id IS NULL OR
+                module_id IS NULL AND subject_id IS NOT NULL
         ),
     CONSTRAINT type_and_url CHECK (type = 'in_person' OR type IN ('online', 'video') AND url IS NOT NULL),
     CONSTRAINT positive_student_limit CHECK (student_limit > 0),
     CONSTRAINT positive_standalone_price CHECK (standalone_price is NULL OR standalone_price > 0),
 )
+
 ```
 
 - **id** — An unique identifier of the meeting.
@@ -307,7 +314,8 @@ CREATE TABLE Meeting
 - **subject_id** — An unique identifier of the subject to which the meeting belongs. If the meeting is not a part of the
   subject, then this field must be empty.
 - **url** — An url to the meeting on the platform. If the meeting will be held in person, then this field must be empty.
-- **date** — A date of the meeting.
+- **datetime** — A date of the meeting.
+- **length** — A length (in minutes) of the meeting.
 - **type** — A type of the meeting. Can be one of the following values: `in_person`, `online`, `video`.
 - **standalone_price** — A price (in Polish grosz) of the meeting for students who are not enrolled in the course. If
   the meeting is free, then this field must be empty.
@@ -579,10 +587,10 @@ CREATE TABLE BasketItem
     FOREIGN KEY (webinar_id) REFERENCES Webinar (id),
 
     CONSTRAINT polymorphism CHECK (
-        (course_id IS NULL AND meeting_id IS NULL AND studies_id IS NULL AND webinar_id IS NOT NULL) OR
-        (course_id IS NULL AND meeting_id IS NULL AND studies_id IS NOT NULL AND webinar_id IS NULL) OR
-        (course_id IS NULL AND meeting_id IS NOT NULL AND studies_id IS NULL AND webinar_id IS NULL) OR
-        (course_id IS NOT NULL AND meeting_id IS NULL AND studies_id IS NULL AND webinar_id IS NULL)
+            (course_id IS NULL AND meeting_id IS NULL AND studies_id IS NULL AND webinar_id IS NOT NULL) OR
+            (course_id IS NULL AND meeting_id IS NULL AND studies_id IS NOT NULL AND webinar_id IS NULL) OR
+            (course_id IS NULL AND meeting_id IS NOT NULL AND studies_id IS NULL AND webinar_id IS NULL) OR
+            (course_id IS NOT NULL AND meeting_id IS NULL AND studies_id IS NULL AND webinar_id IS NULL)
         )
 )
 ```

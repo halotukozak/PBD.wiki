@@ -1,4 +1,4 @@
-# `add_student`
+## `add_student`
 
 ### Purpose
 
@@ -38,7 +38,7 @@ END;
 EXEC add_student 'Jan', 'Kowalski', N'ul Piękna 3, Warszawa', 'jan.kowalski@interia.pl', '123456789'
 ```
 
-# `add_teacher`
+## `add_teacher`
 
 ### Purpose
 
@@ -78,7 +78,7 @@ END;
 EXEC add_teacher 'Jan', 'Kowalski', N'ul Piękna 3, Warszawa', 'jan.kowalski@interia.pl', '123456789'
 ```
 
-# `add_translator`
+## `add_translator`
 
 ### Purpose
 
@@ -93,7 +93,6 @@ The procedure takes six arguments:
 - `@address`— A `VARCHAR(200)` type input which represents the address of the translator.
 - `@email`— A `VARCHAR(50)` type input which represents the email of the translator.
 - `@phone`— A `VARCHAR(20)` type input which represents the phone number of the translator.
-- `@language`— A `VARCHAR(50)` type input which represents the language that the translator can translate.
 
 ### Functionality
 
@@ -101,26 +100,25 @@ The procedure inserts a new row into the `Translator` table with the given input
 
 ```sql
 CREATE PROCEDURE add_translator
-    @first_name VARCHAR(50),
+  @first_name VARCHAR(50),
     @last_name VARCHAR(50),
     @address VARCHAR(200),
     @email VARCHAR(50),
-    @phone VARCHAR(20),
-    @language VARCHAR(50)
+    @phone VARCHAR(20)
 AS
 BEGIN
-    INSERT INTO Translator (first_name, last_name, address, email, phone_number, language)
-    VALUES (@first_name, @last_name, @address, @email, @phone, @language);
+INSERT INTO Translator (first_name, last_name, address, email, phone_number)
+VALUES (@first_name, @last_name, @address, @email, @phone);
 END;
 ```
 
 ### Example
 
 ```sql
-EXEC add_translator 'Jan', 'Kowalski', N'ul Piękna 3, Warszawa', 'jan.kowalski@interia.pl', '123456789', "English"
+EXEC add_translator 'Jan', 'Kowalski', 'ul Piękna 3, Warszawa', 'jan.kowalski@interia.pl', '123456789'
 ```
 
-# `update_student`
+## `update_student`
 
 ### Purpose
 
@@ -192,7 +190,7 @@ END;
 EXEC update_student 1, @address = 'ul Brzydka 3, Warszawa'
 ```
 
-# `update_teacher`
+## `update_teacher`
 
 ### Purpose
 
@@ -264,7 +262,7 @@ END;
 EXEC update_teacher 1, @address = N'ul Piękna 7, Warszawa'
 ```
 
-# `update_translator`
+## `update_translator`
 
 ### Purpose
 
@@ -283,8 +281,6 @@ The procedure takes seven arguments:
 - `@email`— A `VARCHAR(50)` type input which represents the email of the translator. This is an optional argument.
 - `@phone`— A `VARCHAR(20)` type input which represents the phone number of the translator. This is an optional
   argument.
-- `@language`— A `VARCHAR(50)` type input which represents the language of the translator. This is an optional argument.
-
 ### Functionality
 
 The procedure updates the corresponding columns in the `Translator` table for the given `@translator_id`, if the
@@ -298,7 +294,6 @@ CREATE PROCEDURE update_translator
     @address VARCHAR(200) = NULL,
     @email VARCHAR(50) = NULL,
     @phone VARCHAR(20) = NULL,
-    @language VARCHAR(50) = NULL
 AS
 BEGIN
     IF @first_name IS NOT NULL
@@ -331,22 +326,16 @@ BEGIN
             SET phone_number = @phone
             WHERE id = @translator_id;
         END
-    IF @language IS NOT NULL
-        BEGIN
-            UPDATE Translator
-            SET language = @language
-            WHERE id = @translator_id;
-        END
 END;
 ```
 
 ### Example
 
 ```sql
-EXEC update_translator 1, @address =  N'ul Słoneczna 7, Warszawa', @language = 'English'
+EXEC update_translator 1, @address =  'ul Słoneczna 7, Warszawa'
 ```
 
-# `add_webinar`
+## `add_webinar`
 
 ### Purpose
 
@@ -357,7 +346,7 @@ This procedure is used to add a new webinar to the `Webinar` table.
 The procedure takes seven arguments:
 
 - `@title`— A `VARCHAR(50)` type input which represents the title of the webinar.
-- `@date`— A `DATETIME` type input which represents the date of the webinar.
+- `@datetime`— A `DATETIME` type input which represents the date of the webinar.
 - `@teacher_id`— An `INT` type input which represents the ID of the teacher.
 - `@url`— A `VARCHAR(200)` type input which represents the URL of the webinar.
 - `@price`— An `INT` type input which represents the price of the webinar. This is an optional argument. If not
@@ -373,8 +362,8 @@ not provided, they are set to default values.
 
 ```sql
 CREATE PROCEDURE add_webinar
-    @title VARCHAR(50),
-    @date DATETIME,
+  @title VARCHAR(50),
+    @datetime DATETIME,
     @teacher_id INT,
     @url VARCHAR(200),
     @price INT = NULL,
@@ -387,8 +376,8 @@ BEGIN
     IF @language IS NULL
         SET @language = 'Polish';
 
-    INSERT INTO Webinar (title, date, teacher_id, url, price, language, translator_id)
-    VALUES (@title, @date, @teacher_id, @url, @price, @language, @translator_id);
+INSERT INTO Webinar (title, datetime, teacher_id, url, price, language, translator_id)
+VALUES (@title, @datetime, @teacher_id, @url, @price, @language, @translator_id);
 END;
 ```
 
@@ -398,7 +387,7 @@ END;
 EXEC add_webinar 'Webinar 1', '2019-01-01 12:00:00', 1, 'https://www.youtube.com/watch?v=1', 10000
 ```
 
-# `update_webinar`
+## `update_webinar`
 
 ### Purpose
 
@@ -410,7 +399,7 @@ The procedure takes seven arguments:
 
 - `@webinar_id`— An `INT` type input which represents the ID of the webinar.
 - `@title`— A `VARCHAR(50)` type input which represents the title of the webinar. This is an optional argument.
-- `@date`— A `DATETIME` type input which represents the date of the webinar. This is an optional argument.
+- `@datetime`— A `DATETIME` type input which represents the date of the webinar. This is an optional argument.
 - `@teacher_id`— An `INT` type input which represents the ID of the teacher. This is an optional argument.
 - `@url`— A `VARCHAR(200)` type input which represents the URL of the webinar. This is an optional argument.
 - `@price`— An `INT` type input which represents the price of the webinar. This is an optional argument.
@@ -426,7 +415,7 @@ arguments are not `NULL`.
 CREATE PROCEDURE update_webinar
     @webinar_id INT,
     @title VARCHAR(50) = NULL,
-    @date DATETIME = NULL,
+    @datetime DATETIME = NULL,
     @teacher_id INT = NULL,
     @url VARCHAR(200) = NULL,
     @price INT = NULL,
@@ -440,10 +429,10 @@ BEGIN
             SET title = @title
             WHERE id = @webinar_id;
         END
-    IF @date IS NOT NULL
+    IF @datetime IS NOT NULL
         BEGIN
             UPDATE Webinar
-            SET date = @date
+            SET datetime = @datetime
             WHERE id = @webinar_id;
         END
     IF @teacher_id IS NOT NULL
@@ -485,7 +474,7 @@ END;
 EXEC update_webinar 1, @url = 'https://www.youtube.com/watch?v=2', @teacher_id = 2
 ```
 
-# `add_course`
+## `add_course`
 
 ### Purpose
 
@@ -535,7 +524,7 @@ END;
 EXEC add_course 'C#', 10, 50000, 500, 'English', 'Programming'
 ```
 
-# `update_course`
+## `update_course`
 
 ### Purpose
 
@@ -614,7 +603,7 @@ END;
 EXEC update_course 1, @title = 'C++', @price = 5000
 ```
 
-# `add_module`
+## `add_module`
 
 ### Purpose
 
@@ -628,6 +617,7 @@ The procedure takes four arguments:
 - `@teacher_id`— An `INT` type input which represents the ID of the teacher.
 - `@type`— A `VARCHAR(15)` type input which represents the type of the module. The possible values are 'online_sync',
   'online_async', 'in_person', and 'hybrid'.
+- `@start_date`— A `DATETIME` type input which represents the start date of the module.
 - `@room_id`— An `INT` type input which represents the ID of the room. This is an optional argument.
 
 ### Functionality
@@ -639,21 +629,22 @@ CREATE PROCEDURE add_module
     @course_id INT,
     @teacher_id INT,
     @type VARCHAR(15),
+    @start_date DATE,
     @room_id INT = NULL
 AS
 BEGIN
-    INSERT INTO Module (course_id, teacher_id, type, room_id)
-    VALUES (@course_id, @teacher_id, @type, @room_id);
+    INSERT INTO Module (course_id, teacher_id, type, start_date, room_id)
+    VALUES (@course_id, @teacher_id, @type, @start_date, @room_id);
 END;
 ```
 
 ### Example
 
 ```sql
-EXEC add_module 12, 23, 'in_person', 17
+EXEC add_module 12, 23, 'in_person','2019-01-01 12:00:00', 17
 ```
 
-# `update_module`
+## `update_module`
 
 ### Purpose
 
@@ -668,6 +659,7 @@ The procedure takes five arguments:
 - `@teacher_id`— An `INT` type input which represents the ID of the teacher. This is an optional argument.
 - `@type`— A `VARCHAR(15)` type input which represents the type of the module. This is an optional argument. The
   possible values are 'online_sync', 'online_async', 'in_person', and 'hybrid'.
+- `@start_date`— A `DATETIME` type input which represents the start date of the module. This is an optional argument.
 - `@room_id`— An `INT` type input which represents the ID of the room. This is an optional argument.
 
 ### Functionality
@@ -681,6 +673,7 @@ CREATE PROCEDURE update_module
     @course_id INT = NULL,
     @teacher_id INT = NULL,
     @type VARCHAR(15) = NULL,
+    @start_date DATE = NULL,
     @room_id INT = NULL
 AS
 BEGIN
@@ -699,14 +692,14 @@ BEGIN
     IF @type IN ('online_sync', 'online_async')
         BEGIN
             UPDATE Module
-            SET type    = @type,
+            SET type = @type,
                 room_id = NULL
             WHERE id = @module_id;
         END
     IF @type = 'in_person'
         BEGIN
             UPDATE Module
-            SET type    = @type,
+            SET type = @type,
                 room_id = @room_id
             WHERE id = @module_id;
         END
@@ -714,6 +707,12 @@ BEGIN
         BEGIN
             UPDATE Module
             SET type = @type
+            WHERE id = @module_id;
+        END
+    IF @start_date IS NOT NULL
+        BEGIN
+            UPDATE Module
+            SET start_date = @start_date
             WHERE id = @module_id;
         END
     IF @room_id IS NOT NULL
@@ -731,7 +730,7 @@ END;
 EXEC update_module 1, @type = 'online_sync'
 ```
 
-# `add_studies`
+## `add_studies`
 
 ### Purpose
 
@@ -743,8 +742,8 @@ The procedure takes six arguments:
 
 - `@title`— A `VARCHAR(50)` type input which represents the title of the study.
 - `@student_limit`— An `INT` type input which represents the student limit of the study.
-- `@price`— An `INT` type input which represents the price of the study.
-- `@advance_price`— An `INT` type input which represents the advance price of the study. This is an optional argument.
+- `@registration_price`— An `INT` type input which represents the registration price of the study. This is an optional
+  argument.
 - `@syllabus`— A `VARCHAR(5000)` type input which represents the syllabus of the study. This is an optional argument.
 - `@language`— A `VARCHAR(50)` type input which represents the language of the study. This is an optional argument. If
   not provided, the language is set to 'Polish'.
@@ -758,8 +757,7 @@ it is set to default value 'Polish'.
 CREATE PROCEDURE add_studies
     @title VARCHAR(50),
     @student_limit INT,
-    @price INT,
-    @advance_price INT = NULL,
+    @registration_price INT = NULL,
     @syllabus VARCHAR(5000) = NULL,
     @language VARCHAR(50) = NULL
 AS
@@ -767,18 +765,18 @@ BEGIN
     IF @language IS NULL
         SET @language = 'Polish';
 
-    INSERT INTO Studies (title, student_limit, price, advance_price, syllabus, language)
-    VALUES (@title, @student_limit, @price, @advance_price, @syllabus, @language);
+    INSERT INTO Studies (title, student_limit, registration_price, syllabus, language)
+    VALUES (@title, @student_limit, @registration_price, @syllabus, @language);
 END;
 ```
 
 ### Example
 
 ```sql
-EXEC add_studies 'Math', 150, 400000, 50000, 'we will be learning algebra'
+EXEC add_studies 'Math', 150, 400000, 'we will be learning algebra'
 ```
 
-# `update_studies`
+## `update_studies`
 
 ### Purpose
 
@@ -791,8 +789,8 @@ The procedure takes seven arguments:
 - `@study_id`— An `INT` type input which represents the ID of the study.
 - `@title`— A `VARCHAR(50)` type input which represents the title of the study. This is an optional argument.
 - `@student_limit`— An `INT` type input which represents the student limit of the study. This is an optional argument.
-- `@price`— An `INT` type input which represents the price of the study. This is an optional argument.
-- `@advance_price`— An `INT` type input which represents the advance price of the study. This is an optional argument.
+- `@registration_price`— An `INT` type input which represents the registration price of the study. This is an optional
+  argument.
 - `@syllabus`— A `VARCHAR(5000)` type input which represents the syllabus of the study. This is an optional argument.
 - `@language`— A `VARCHAR(50)` type input which represents the language of the study. This is an optional argument.
 
@@ -803,11 +801,10 @@ arguments are not `NULL`.
 
 ```sql
 CREATE PROCEDURE update_studies
-    @study_id INT,
+    @studies_id INT,
     @title VARCHAR(50) = NULL,
     @student_limit INT = NULL,
-    @price INT = NULL,
-    @advance_price INT = NULL,
+    @registration_price INT = NULL,
     @syllabus VARCHAR(5000) = NULL,
     @language VARCHAR(50) = NULL
 AS
@@ -816,39 +813,34 @@ BEGIN
         BEGIN
             UPDATE Studies
             SET title = @title
-            WHERE id = @study_id;
+            WHERE id = @studies_id;
         END
     IF @student_limit IS NOT NULL
         BEGIN
             UPDATE Studies
             SET student_limit = @student_limit
-            WHERE id = @study_id;
+            WHERE id = @studies_id;
         END
-    IF @price IS NOT NULL
+    IF @registration_price IS NOT NULL
         BEGIN
             UPDATE Studies
-            SET price = @price
-            WHERE id = @study_id;
-        END
-    IF @advance_price IS NOT NULL
-        BEGIN
-            UPDATE Studies
-            SET advance_price = @advance_price
-            WHERE id = @study_id;
+            SET registration_price = @registration_price
+            WHERE id = @studies_id;
         END
     IF @syllabus IS NOT NULL
         BEGIN
             UPDATE Studies
             SET syllabus = @syllabus
-            WHERE id = @study_id;
+            WHERE id = @studies_id;
         END
     IF @language IS NOT NULL
         BEGIN
             UPDATE Studies
             SET language = @language
-            WHERE id = @study_id;
+            WHERE id = @studies_id;
         END
 END;
+
 ```
 
 ### Example
@@ -857,7 +849,7 @@ END;
 EXEC update_studies 1, @syllabus = 'We will be learning geometry'
 ```
 
-# `add_semester`
+## `add_semester`
 
 ### Purpose
 
@@ -870,7 +862,9 @@ The procedure takes five arguments:
 - `@study_id`— An `INT` type input which represents the ID of the study.
 - `@start_date`— A `DATE` type input which represents the start date of the semester.
 - `@end_date`— A `DATE` type input which represents the end date of the semester.
-- `@schedule`— A `VARCHAR(50)` type input which represents the schedule of the semester. This is an optional argument.
+- `@price`— An `INT` type input which represents the price of the semester.
+- `@schedule_url`— A `VARCHAR(200)` type input which represents the schedule URL of the semester. This is an optional
+  argument.
 - `@number`— An `INT` type input which represents the number of the semester. This is an optional argument. If not
   provided, the number is set to the last semester number of the given study incremented by 1.
 
@@ -881,28 +875,29 @@ it is set to the last semester number of the given study incremented by 1.
 
 ```sql
 CREATE PROCEDURE add_semester
-    @study_id INT,
+  @studies_id INT,
     @start_date DATE,
     @end_date DATE,
-    @schedule VARCHAR(50) = NULL,
+    @price INT,
+    @schedule_url VARCHAR(200) = NULL,
     @number INT = NULL
 AS
 BEGIN
     IF @number IS NULL
-        SET @number = dbo.getLastSemester(@study_id) + 1;
+        SET @number = dbo.get_last_semester(@studies_id) + 1;
 
-    INSERT INTO Semester (studies_id, number, start_date, end_date, schedule)
-    VALUES (@study_id, @number, @start_date, @end_date, @schedule);
+INSERT INTO Semester (studies_id, number, start_date, end_date, price, schedule_url)
+VALUES (@studies_id, @number, @start_date, @end_date, @price, @schedule_url);
 END;
 ```
 
 ### Example
 
 ```sql
-EXEC add_semester 1, '2019-01-01', '2019-06-30', 'Mon, Wed, Fri'
+EXEC add_semester 1, '2019-01-01', '2019-06-30',100000, 'https://web.usos.agh.edu.pl/kontroler.php?_action=home/plan'
 ```
 
-# `update_semester`
+## `update_semester`
 
 ### Purpose
 
@@ -916,7 +911,9 @@ The procedure takes six arguments:
 - `@study_id`— An `INT` type input which represents the ID of the study. This is an optional argument.
 - `@start_date`— A `DATE` type input which represents the start date of the semester. This is an optional argument.
 - `@end_date`— A `DATE` type input which represents the end date of the semester. This is an optional argument.
-- `@schedule`— A `VARCHAR(50)` type input which represents the schedule of the semester. This is an optional argument.
+- `@price`— An `INT` type input which represents the price of the semester. This is an optional argument.
+- `@schedule_url`— A `VARCHAR(200)` type input which represents the schedule URL of the semester. This is an optional
+  argument.
 - `@number`— An `INT` type input which represents the number of the semester. This is an optional argument.
 
 ### Functionality
@@ -927,17 +924,18 @@ corresponding arguments are not `NULL`.
 ```sql
 CREATE PROCEDURE update_semester
     @semester_id INT,
-    @study_id INT = NULL,
+    @studies_id INT = NULL,
     @start_date DATE = NULL,
     @end_date DATE = NULL,
-    @schedule VARCHAR(50) = NULL,
+    @price INT = NULL,
+    @schedule_url VARCHAR(200) = NULL,
     @number INT = NULL
 AS
 BEGIN
-    IF @study_id IS NOT NULL
+    IF @studies_id IS NOT NULL
         BEGIN
             UPDATE Semester
-            SET studies_id = @study_id
+            SET studies_id = @studies_id
             WHERE id = @semester_id;
         END
     IF @start_date IS NOT NULL
@@ -952,10 +950,16 @@ BEGIN
             SET end_date = @end_date
             WHERE id = @semester_id;
         END
-    IF @schedule IS NOT NULL
+    IF @price IS NOT NULL
         BEGIN
             UPDATE Semester
-            SET schedule = @schedule
+            SET price = @price
+            WHERE id = @semester_id;
+        END
+    IF @schedule_url IS NOT NULL
+        BEGIN
+            UPDATE Semester
+            SET schedule_url = @schedule_url
             WHERE id = @semester_id;
         END
     IF @number IS NOT NULL
@@ -970,10 +974,10 @@ END;
 ### Example
 
 ```sql
-EXEC update_semester 17, @end_date =  '2021-01-01', @schedule = 'https://web.usos.agh.edu.pl/kontroler.php?_action=home/plan'
+EXEC update_semester 17, @end_date =  '2021-01-01', @schedule_url = 'https://web.usos.agh.edu.pl/kontroler.php?_action=home/plan'
 ```
 
-# `add_subject`
+## `add_subject`
 
 ### Purpose
 
@@ -1011,7 +1015,7 @@ END;
 EXEC add_subject 'Bazy danych', 17, 1
 ```
 
-# `update_subject`
+## `update_subject`
 
 ### Purpose
 
@@ -1074,7 +1078,7 @@ END;
 EXEC update_subject 17, @name = 'Programowanie obiektowe', @teacher_id = 23
 ```
 
-# `add_meeting`
+## `add_meeting`
 
 ### Purpose
 
@@ -1086,7 +1090,7 @@ The procedure takes ten arguments:
 
 - `@module_id`— An `INT` type input which represents the ID of the module. This is an optional argument.
 - `@subject_id`— An `INT` type input which represents the ID of the subject. This is an optional argument.
-- `@date`— A `DATETIME` type input which represents the date of the meeting.
+- `@datetime`— A `DATETIME` type input which represents the date of the meeting.
 - `@student_limit`— An `INT` type input which represents the student limit of the meeting.
 - `@type`— A `VARCHAR(10)` type input which represents the type of the meeting.
 - `@url`— A `VARCHAR(200)` type input which represents the URL of the meeting. This is an optional argument.
@@ -1106,7 +1110,7 @@ The procedure inserts a new row into the `Meeting` table with the given input ar
 CREATE PROCEDURE add_meeting
     @module_id INT = NULL,
     @subject_id INT = NULL,
-    @date DATETIME,
+    @datetime DATETIME,
     @student_limit INT,
     @type VARCHAR(10),
     @url VARCHAR(200) = NULL,
@@ -1116,10 +1120,8 @@ CREATE PROCEDURE add_meeting
     @standalone_price INT = NULL
 AS
 BEGIN
-    INSERT INTO Meeting (module_id, subject_id, date, student_limit, type, url, substituting_room_id,
-                         substituting_teacher_id, translator_id, standalone_price)
-    VALUES (@module_id, @subject_id, @date, @student_limit, @type, @url, @substituting_room_id,
-            @substituting_teacher_id, @translator_id, @standalone_price);
+    INSERT INTO Meeting (module_id, subject_id, datetime, student_limit, type, url, substituting_room_id, substituting_teacher_id, translator_id, standalone_price)
+    VALUES (@module_id, @subject_id, @datetime, @student_limit, @type, @url, @substituting_room_id, @substituting_teacher_id, @translator_id, @standalone_price);
 END;
 ```
 
@@ -1129,7 +1131,7 @@ END;
 EXEC add_meeting @module_id = 1, @date = '2021-01-01 12:00:00', @student_limit = 20, @type = 'in_person'
 ```
 
-# `update_meeting`
+## `update_meeting`
 
 ### Purpose
 
@@ -1142,7 +1144,7 @@ The procedure takes eleven arguments:
 - `@meeting_id`— An `INT` type input which represents the ID of the meeting.
 - `@module_id`— An `INT` type input which represents the ID of the module. This is an optional argument.
 - `@subject_id`— An `INT` type input which represents the ID of the subject. This is an optional argument.
-- `@date`— A `DATETIME` type input which represents the date of the meeting. This is an optional argument.
+- `@datetime`— A `DATETIME` type input which represents the date of the meeting. This is an optional argument.
 - `@student_limit`— An `INT` type input which represents the student limit of the meeting. This is an optional argument.
 - `@type`— A `VARCHAR(10)` type input which represents the type of the meeting. This is an optional argument.
 - `@url`— A `VARCHAR(200)` type input which represents the URL of the meeting. This is an optional argument.
@@ -1164,7 +1166,7 @@ CREATE PROCEDURE update_meeting
     @meeting_id INT,
     @module_id INT = NULL,
     @subject_id INT = NULL,
-    @date DATETIME = NULL,
+    @datetime DATETIME = NULL,
     @student_limit INT = NULL,
     @type VARCHAR(10) = NULL,
     @url VARCHAR(200) = NULL,
@@ -1177,14 +1179,14 @@ BEGIN
     IF @module_id IS NOT NULL OR @subject_id IS NOT NULL
         BEGIN
             UPDATE Meeting
-            SET module_id  = @module_id,
+            SET module_id = @module_id,
                 subject_id = @subject_id
             WHERE id = @meeting_id;
         END
-    IF @date IS NOT NULL
+    IF @datetime IS NOT NULL
         BEGIN
             UPDATE Meeting
-            SET date = @date
+            SET datetime = @datetime
             WHERE id = @meeting_id;
         END
     IF @student_limit IS NOT NULL
@@ -1197,7 +1199,7 @@ BEGIN
         BEGIN
             UPDATE Meeting
             SET type = @type,
-                url  = NULL
+                url = NULL
             WHERE id = @meeting_id;
         END
     IF @type LIKE 'in_person'
@@ -1245,7 +1247,7 @@ END;
 EXEC update_meeting 1, @substituting_teacher_id = 27, @substituting_room_id = 17
 ```
 
-# `enroll_student_for_meeting`
+## `enroll_student_for_meeting`
 
 ### Purpose
 
@@ -1281,7 +1283,7 @@ END;
 EXEC enroll_student_for_meeting 17, 23, '2021-01-01 12:00:00'
 ```
 
-# `disenroll_student_from_meeting`
+## `disenroll_student_from_meeting`
 
 ### Purpose
 
@@ -1318,7 +1320,7 @@ END;
 EXEC disenroll_student_from_meeting 17, 23
 ```
 
-# `register_meeting_payment`
+## `register_meeting_payment`
 
 ### Purpose
 
@@ -1330,8 +1332,8 @@ The procedure takes three arguments:
 
 - `@student_id`— An `INT` type input which represents the ID of the student.
 - `@meeting_id`— An `INT` type input which represents the ID of the meeting.
-- `@payment_date`— A `DATETIME` type input which represents the payment date. If not provided, the current timestamp is
-  used.
+- `@payment_date`— A `DATETIME` type input which represents the payment date. This is an optional argument and defaults
+  to the current timestamp.
 
 ### Functionality
 
@@ -1341,13 +1343,15 @@ The procedure updates the `payment_date` in the `StudentMeeting` table for the g
 CREATE PROCEDURE register_meeting_payment
     @student_id INT,
     @meeting_id INT,
-    @payment_date DATETIME = CURRENT_TIMESTAMP
+    @payment_date DATETIME = NULL
 AS
 BEGIN
+    IF @payment_date IS NULL
+        SET @payment_date = CURRENT_TIMESTAMP
+
     UPDATE StudentMeeting
     SET payment_date = @payment_date
-    WHERE student_id = @student_id
-      AND meeting_id = @meeting_id;
+    WHERE student_id = @student_id AND meeting_id = @meeting_id;
 END;
 ```
 
@@ -1357,7 +1361,7 @@ END;
 EXEC register_meeting_payment 17, 23, '2021-01-01 12:00:00'
 ```
 
-# `enroll_student_for_course`
+## `enroll_student_for_course`
 
 ### Purpose
 
@@ -1397,7 +1401,7 @@ END;
 EXEC enroll_student_for_course 17, 23, @advance_payment_date = '2021-01-01 12:00:00'
 ```
 
-# `disenroll_student_from_course`
+## `disenroll_student_from_course`
 
 ### Purpose
 
@@ -1433,7 +1437,7 @@ END;
 EXEC disenroll_student_from_course 17, 23
 ```
 
-# `register_course_payment`
+## `register_course_payment`
 
 ### Purpose
 
@@ -1459,15 +1463,19 @@ given `@student_id` and `@course_id`.
 CREATE PROCEDURE register_course_payment
     @student_id INT,
     @course_id INT,
-    @advance_payment_date DATETIME = CURRENT_TIMESTAMP,
-    @full_payment_date DATETIME = CURRENT_TIMESTAMP
+    @advance_payment_date DATETIME = NULL,
+    @full_payment_date DATETIME = NULL
 AS
 BEGIN
+    IF @advance_payment_date IS NULL
+        SET @advance_payment_date = CURRENT_TIMESTAMP
+    IF @full_payment_date IS NULL
+        SET @full_payment_date = CURRENT_TIMESTAMP
+
     UPDATE StudentCourse
-    SET full_payment_date    = @full_payment_date,
+    SET full_payment_date = @full_payment_date,
         advance_payment_date = @advance_payment_date
-    WHERE student_id = @student_id
-      AND course_id = @course_id;
+    WHERE student_id = @student_id AND course_id = @course_id;
 END;
 ```
 
@@ -1477,7 +1485,7 @@ END;
 EXEC register_course_payment 17, 23
 ```
 
-# `enroll_student_for_studies`
+## `enroll_student_for_studies`
 
 ### Purpose
 
@@ -1514,7 +1522,7 @@ END;
 EXEC enroll_student_for_studies 17, 23, @registration_payment_date = '2021-01-01 12:00:00'
 ```
 
-# `disenroll_student_from_studies`
+## `disenroll_student_from_studies`
 
 ### Purpose
 
@@ -1558,7 +1566,7 @@ END;
 EXEC disenroll_student_from_studies 17, 23
 ```
 
-# `register_studies_payment`
+## `register_studies_payment`
 
 ### Purpose
 
@@ -1582,13 +1590,15 @@ and `@studies_id`.
 CREATE PROCEDURE register_studies_payment
     @student_id INT,
     @studies_id INT,
-    @registration_payment_date DATETIME = CURRENT_TIMESTAMP
+    @registration_payment_date DATETIME = NULL
 AS
 BEGIN
+    IF @registration_payment_date IS NULL
+        SET @registration_payment_date = CURRENT_TIMESTAMP
+
     UPDATE StudentStudies
     SET registration_payment_date = @registration_payment_date
-    WHERE student_id = @student_id
-      AND studies_id = @studies_id;
+    WHERE student_id = @student_id AND studies_id = @studies_id;
 END;
 ```
 
@@ -1598,7 +1608,7 @@ END;
 EXEC register_studies_payment 17, 23
 ```
 
-# `send_graduation_certificate`
+## `send_graduation_certificate`
 
 ### Purpose
 
@@ -1622,13 +1632,15 @@ and `@studies_id`.
 CREATE PROCEDURE send_graduation_certificate
     @student_id INT,
     @studies_id INT,
-    @certificate_post_date DATETIME = CURRENT_TIMESTAMP
+    @certificate_post_date DATETIME = NULL
 AS
 BEGIN
+    IF @certificate_post_date IS NULL
+        SET @certificate_post_date = CURRENT_TIMESTAMP
+
     UPDATE StudentStudies
     SET certificate_post_date = @certificate_post_date
-    WHERE student_id = @student_id
-      AND studies_id = @studies_id;
+    WHERE student_id = @student_id AND studies_id = @studies_id;
 END;
 ```
 
@@ -1638,7 +1650,7 @@ END;
 EXEC send_graduation_certificate 17, 23
 ```
 
-# `enroll_student_for_webinar`
+## `enroll_student_for_webinar`
 
 ### Purpose
 
@@ -1674,7 +1686,7 @@ END;
 EXEC enroll_student_for_webinar 17, 23, @payment_date = '2021-01-01 12:00:00'
 ```
 
-# `disenroll_student_from_webinar`
+## `disenroll_student_from_webinar`
 
 ### Purpose
 
@@ -1711,7 +1723,7 @@ END;
 EXEC disenroll_student_from_webinar 17, 23
 ```
 
-# `register_webinar_payment`
+## `register_webinar_payment`
 
 ### Purpose
 
@@ -1732,15 +1744,17 @@ The procedure updates the `payment_date` in the `StudentWebinar` table for the g
 
 ```sql
 CREATE PROCEDURE register_webinar_payment
-    @student_id INT,
+  @student_id INT,
     @webinar_id INT,
-    @payment_date DATETIME = CURRENT_TIMESTAMP
+    @payment_date DATETIME = NULL
 AS
 BEGIN
-    UPDATE StudentWebinar
-    SET payment_date = @payment_date
-    WHERE student_id = @student_id
-      AND webinar_id = @webinar_id;
+    IF @payment_date IS NULL
+        SET @payment_date = CURRENT_TIMESTAMP
+
+UPDATE StudentWebinar
+SET payment_date = @payment_date
+WHERE student_id = @student_id AND webinar_id = @webinar_id;
 END;
 ```
 
@@ -1750,7 +1764,7 @@ END;
 EXEC register_webinar_payment 17, 23
 ```
 
-# `enroll_student_for_semester`
+## `enroll_student_for_semester`
 
 ### Purpose
 
@@ -1786,7 +1800,36 @@ END;
 EXEC enroll_student_for_semester 17, 23, @payment_date = '2021-01-01 12:00:00'
 ```
 
-# `disenroll_student_from_semester`
+
+## `enroll_student_for_internship`
+
+### Purpose
+
+This procedure is used to enroll a student for an internship in the `StudentInternship` table.
+
+### Input Arguments
+
+The procedure takes two arguments:
+
+- `@student_id`— An `INT` type input which represents the ID of the student.
+- `@internship_id`— An `INT` type input which represents the ID of the internship.
+
+### Functionality
+
+The procedure inserts a new row into the `StudentInternship` table with the given input arguments.
+
+```sql
+CREATE PROCEDURE enroll_student_for_internship
+    @student_id INT,
+    @internship_id INT
+AS
+BEGIN
+    INSERT INTO StudentInternship (student_id, internship_id)
+    VALUES (@student_id, @internship_id);
+END;
+```
+
+## `disenroll_student_from_semester`
 
 ### Purpose
 
@@ -1822,7 +1865,7 @@ END;
 EXEC disenroll_student_from_semester 17, 23
 ```
 
-# `register_semester_payment`
+## `register_semester_payment`
 
 ### Purpose
 
@@ -1846,13 +1889,15 @@ and `@semester_id`.
 CREATE PROCEDURE register_semester_payment
     @student_id INT,
     @semester_id INT,
-    @payment_date DATETIME = CURRENT_TIMESTAMP
+    @payment_date DATETIME = NULL
 AS
 BEGIN
+    IF @payment_date IS NULL
+        SET @payment_date = CURRENT_TIMESTAMP
+
     UPDATE StudentSemester
     SET payment_date = @payment_date
-    WHERE student_id = @student_id
-      AND semester_id = @semester_id;
+    WHERE student_id = @student_id AND semester_id = @semester_id;
 END;
 ```
 
@@ -1862,11 +1907,11 @@ END;
 EXEC register_semester_payment 17, 23, @payment_date = '2021-01-01 12:00:00'
 ```
 
-# `disenroll_student_from_internship`
+## `disenroll_student_from_internship`
 
 ### Purpose
 
-This procedure is used to remove a student from an internship in the `InternshipStudent` table.
+This procedure is used to remove a student from an internship in the `StudentInternship` table.
 
 ### Input Arguments
 
@@ -1877,7 +1922,7 @@ The procedure takes two arguments:
 
 ### Functionality
 
-The procedure deletes the row from the `InternshipStudent` table where the `student_id` and `internship_id` match the
+The procedure deletes the row from the `StudentInternship` table where the `student_id` and `internship_id` match the
 given input arguments.
 
 ```sql
@@ -1886,10 +1931,8 @@ CREATE PROCEDURE disenroll_student_from_internship
     @internship_id INT
 AS
 BEGIN
-    DELETE
-    FROM InternshipStudent
-    WHERE student_id = @student_id
-      AND internship_id = @internship_id;
+    DELETE FROM StudentInternship
+    WHERE student_id = @student_id AND internship_id = @internship_id;
 END;
 ```
 
@@ -1899,11 +1942,11 @@ END;
 EXEC disenroll_student_from_internship 17, 23
 ```
 
-# `register_internship_attendance`
+## `register_internship_attendance`
 
 ### Purpose
 
-This procedure is used to log the attendance of a student in an internship in the `InternshipStudent` table.
+This procedure is used to log the attendance of a student in an internship in the `StudentInternship` table.
 
 ### Input Arguments
 
@@ -1914,7 +1957,7 @@ The procedure takes two arguments:
 
 ### Functionality
 
-The procedure increments the `attended_days` in the `InternshipStudent` table for the given `@student_id`
+The procedure increments the `attended_days` in the `StudentInternship` table for the given `@student_id`
 and `@internship_id`.
 
 ```sql
@@ -1923,7 +1966,7 @@ CREATE PROCEDURE register_internship_attendance
     @internship_id INT
 AS
 BEGIN
-    UPDATE InternshipStudent
+    UPDATE StudentInternship
     SET attended_days = attended_days + 1
     WHERE student_id = @student_id
       AND internship_id = @internship_id;
@@ -1936,11 +1979,11 @@ END;
 EXEC register_internship_attendance 17, 23
 ```
 
-# `register_internship_exam_result`
+## `register_internship_exam_result`
 
 ### Purpose
 
-This procedure is used to set the exam result for a student in an internship in the `InternshipStudent` table.
+This procedure is used to set the exam result for a student in an internship in the `StudentInternship` table.
 
 ### Input Arguments
 
@@ -1952,7 +1995,7 @@ The procedure takes three arguments:
 
 ### Functionality
 
-The procedure updates the `exam_result` column in the `InternshipStudent` table for the given `@student_id`
+The procedure updates the `exam_result` column in the `StudentInternship` table for the given `@student_id`
 and `@internship_id`.
 
 ```sql
@@ -1962,7 +2005,7 @@ CREATE PROCEDURE register_internship_exam_result
     @exam_result INT
 AS
 BEGIN
-    UPDATE InternshipStudent
+    UPDATE StudentInternship
     SET exam_result = @exam_result
     WHERE student_id = @student_id
       AND internship_id = @internship_id;
@@ -1975,7 +2018,7 @@ END;
 EXEC register_internship_exam_result 17, 23, 5
 ```
 
-# `register_meeting_attendance`
+## `register_meeting_attendance`
 
 ### Purpose
 
@@ -2009,7 +2052,7 @@ END;
 EXEC register_meeting_attendance 17, 23
 ```
 
-# `add_parameter`
+## `add_parameter`
 
 ### Purpose
 
@@ -2050,7 +2093,7 @@ EXEC add_parameter @name = 'test', @value = 'oldValue', @date = '2021-01-01'
 EXEC add_parameter @name = 'test', @value = 'newValue'
 ```
 
-# `create_basket`
+## `create_basket`
 
 ### Purpose
 
@@ -2083,7 +2126,7 @@ END;
 EXEC create_basket 17
 ```
 
-# `add_item_to_basket`
+## `add_item_to_basket`
 
 ### Purpose
 
@@ -2102,7 +2145,7 @@ The procedure takes five arguments:
 
 ### Functionality
 
-The procedure first checks if the student already has a basket by calling the `dbo.getStudentsBasket` function. If the
+The procedure first checks if the student already has a basket by calling the `dbo.get_student_basket` function. If the
 student doesn't have a basket, the `CreateBasket` procedure is executed to create one. Then, depending on which
 arguments are not `NULL`, the procedure inserts a new row into the `BasketItem` table with the `basket_id` and the ID of
 the course, meeting, study, or webinar.
@@ -2116,12 +2159,12 @@ CREATE PROCEDURE add_item_to_basket
     @webinar_id INT = NULL
 AS
 BEGIN
-    DECLARE @basket_id INT = dbo.getStudentsBasket(@student_id);
+    DECLARE @basket_id INT = dbo.get_student_basket(@student_id);
 
     IF @basket_id IS NULL
         BEGIN
-            EXEC CreateBasket @student_id;
-            SET @basket_id = dbo.getStudentsBasket(@student_id);
+            EXEC create_basket @student_id;
+            SET @basket_id = dbo.get_student_basket(@student_id);
         END
 
     IF @course_id IS NOT NULL
@@ -2156,7 +2199,7 @@ END;
 EXEC add_item_to_basket 17, @course_id = 3
 ```
 
-# `remove_item_from_basket`
+## `remove_item_from_basket`
 
 ### Purpose
 
@@ -2260,7 +2303,7 @@ END;
 EXEC register_failed_payment 35
 ```
 
-# `register_successful_payment`
+## `register_successful_payment`
 
 ### Purpose
 
@@ -2283,9 +2326,10 @@ column in the `Basket` table to 'success_payment' for the given `@basket_id`.
 
 ```sql
 CREATE PROCEDURE register_successful_payment
-    @basket_id INT
+@basket_id INT
 AS
 BEGIN
+    DECLARE @current_time DATETIME = CURRENT_TIMESTAMP;
     DECLARE @student_id INT = (SELECT student_id FROM Basket WHERE id = @basket_id)
     DECLARE @current_course INT
     DECLARE @current_meeting INT
@@ -2304,19 +2348,19 @@ BEGIN
         BEGIN
             IF @current_course IS NOT NULL
                 BEGIN
-                    EXEC AddStudentToCourse @student_id, @current_course, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP;
+                    EXEC enroll_student_for_course @student_id, @current_course, @current_time, @current_time;
                 END
             IF @current_meeting IS NOT NULL
                 BEGIN
-                    EXEC AddStudentToMeeting @student_id, @current_meeting, CURRENT_TIMESTAMP;
+                    EXEC enroll_student_for_meeting @student_id, @current_meeting, @current_time;
                 END
             IF @current_studies IS NOT NULL
                 BEGIN
-                    EXEC AddStudentToStudies @student_id, @current_studies, CURRENT_TIMESTAMP;
+                    EXEC enroll_student_for_studies @student_id, @current_studies, @current_time;
                 END
             IF @current_webinar IS NOT NULL
                 BEGIN
-                    EXEC AddStudentToWebinar @student_id, @current_webinar, CURRENT_TIMESTAMP;
+                    EXEC enroll_student_for_webinar @student_id, @current_webinar, @current_time;
                 END
 
             FETCH NEXT FROM BasketItemCursor INTO @current_course, @current_meeting, @current_studies, @current_webinar

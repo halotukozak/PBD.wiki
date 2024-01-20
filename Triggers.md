@@ -1,3 +1,4 @@
+## `student_webinar_payment_date`
 ```sql
 CREATE TRIGGER student_webinar_payment_date
     ON StudentWebinar
@@ -6,8 +7,8 @@ CREATE TRIGGER student_webinar_payment_date
 BEGIN
     IF EXISTS (SELECT 1
                FROM inserted
-                        INNER JOIN Webinar w ON webinar_id = w.id
-               WHERE payment_date >= w.date)
+                        INNER JOIN Webinar ON webinar_id = Webinar.id
+               WHERE payment_date >= Webinar.datetime)
         BEGIN
             RAISERROR ('Payment date cannot be later than webinar date', 16, 1);
         END
@@ -15,7 +16,7 @@ END
 ```
 
 This trigger prevents from inserting or updating a row in `StudentWebinar` table if the payment date is later than the webinar date.
-
+## `meeting_student_limit`
 ```sql
 CREATE TRIGGER meeting_student_limit
     ON Meeting
@@ -49,7 +50,7 @@ END
 ```
 
 This trigger prevents from inserting or updating a row in `Meeting` table if the student limit is lower than the number of students.
-
+## `studies_syllabus`
 ```sql
 CREATE TRIGGER studies_syllabus
     ON Studies
@@ -71,6 +72,7 @@ END
 
 This trigger prevents from inserting or updating a row in `Studies` table if the syllabus is empty after the first semester started.
 
+## `student_exam_result`
 ```sql
 CREATE TRIGGER student_exam_result
     ON StudentInternship
@@ -95,7 +97,7 @@ END
 
 This trigger prevents from inserting or updating a row in `StudentInternship` table if the student attended less days than required.
 
-
+## `check_open_baskets`
 ```sql
 CREATE TRIGGER check_open_baskets
     ON Basket
@@ -116,6 +118,7 @@ END
 
 This trigger prevents from inserting or updating a row in `Basket` table if the student already has an open basket.
 
+## `check_webinar_translator_language`
 ```sql
 CREATE TRIGGER check_webinar_translator_language
 ON Webinar
@@ -140,6 +143,7 @@ END
 
 This trigger prevents from inserting or updating a row in `Webinar` table if the translator doesn't know the language of the webinar.
 
+## `check_meeting_translator_language`
 ```sql
 CREATE TRIGGER check_meeting_translator_language
     ON Meeting

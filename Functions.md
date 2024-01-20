@@ -41,7 +41,7 @@ END;
 SELECT dbo.get_parameter_value('parameter_name') AS 'parameter_value';
 ```
 
-# `is_internship_finished`
+## `is_internship_finished`
 
 ### Purpose
 
@@ -76,14 +76,14 @@ AS
 BEGIN
     DECLARE @result INT;
     IF EXISTS(SELECT *
-              FROM InternshipStudent
+              FROM StudentInternship
               WHERE student_id = @student_id
-                AND exam_result >= CAST(dbo.get_parameter('internship_exam_required_result') AS INT))
+                AND exam_result >= CAST(dbo.get_parameter_value('internship_exam_required_result') AS INT))
         SET @result = 1;
-    ELSE
+ELSE
         SET @result = 0;
 
-    RETURN @result;
+RETURN @result;
 END;
 ```
 
@@ -93,7 +93,7 @@ END;
 SELECT dbo.is_internship_finished(1) as 'is_finished'
 ```
 
-# `was_present_on_meeting`
+## `was_present_on_meeting`
 
 ### Purpose
 
@@ -143,7 +143,7 @@ END;
 SELECT dbo.was_present_on_meeting(348, 1) as 'was_present'
 ```
 
-# `get_student_info`
+## `get_student_info`
 
 ### Purpose
 
@@ -181,7 +181,7 @@ SELECT *
 FROM dbo.get_student_info(1) as 'student_info'
 ```
 
-# `get_teacher_info`
+## `get_teacher_info`
 
 ### Purpose
 
@@ -219,7 +219,7 @@ SELECT *
 FROM dbo.get_teacher_info(1) as 'teacher_info'
 ```
 
-# `get_translator_info`
+## `get_translator_info`
 
 ### Purpose
 
@@ -258,7 +258,7 @@ SELECT *
 FROM dbo.get_translator_info(1) as 'translator_info'
 ```
 
-# `get_last_semester`
+## `get_last_semester`
 
 ### Purpose
 
@@ -282,15 +282,15 @@ program with the given `@study_id`.
 
 ```sql
 CREATE FUNCTION get_last_semester(
-    @study_id INT
+    @studies_id INT
 )
     RETURNS INT
 AS
 BEGIN
-    RETURN (SELECT TOP 1 number
-            FROM Semester
-            WHERE studies_id = @study_id
-            ORDER BY number DESC);
+RETURN (SELECT TOP 1 number
+        FROM Semester
+        WHERE studies_id = @studies_id
+        ORDER BY number DESC);
 END;
 ```
 
@@ -300,7 +300,7 @@ END;
 SELECT dbo.get_last_semester(1) as 'last_semester'
 ```
 
-# `is_enrolled_on_studies`
+## `is_enrolled_on_studies`
 
 ### Purpose
 
@@ -351,7 +351,7 @@ END;
 SELECT dbo.is_enrolled_on_studies(1, 1) as 'is_enrolled'
 ```
 
-# `get_studies_of_semester`
+## `get_studies_of_semester`
 
 ### Purpose
 
@@ -390,7 +390,7 @@ END;
 SELECT dbo.get_studies_of_semester(1) as 'studies_id'
 ```
 
-# `get_student_basket`
+## `get_student_basket`
 
 ### Purpose
 
@@ -433,7 +433,7 @@ END;
 SELECT dbo.get_student_basket(1) as 'basket_id'
 ```
 
-# `get_basket_items`
+## `get_basket_items`
 
 ### Purpose
 
