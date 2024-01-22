@@ -18,11 +18,11 @@ The Scheduler can also add, update, and manage various aspects such as webinars,
 - `future_courses_students`
 - `future_webinars_students`
 - `future_meetings_students`
-### Functions
 - `student_bilocation_list`
 - `teacher_bilocation_list`
 - `translator_bilocation_list`
 - `room_bilocation_list`
+### Functions
 - `does_meetings_overlap`
 - `student_overlapping_meetings`
 - `teacher_overlapping_meetings`
